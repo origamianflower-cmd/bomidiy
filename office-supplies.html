@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Supplies | Bomi.diy | Premium Stationery & Craft Supplies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #bee058; /* Changed to green */
+            --secondary: #e8f5e9; /* Light green background */
+            --accent: #bee058; /* Darker green accent */
+            --dark: #000000; /* Changed to black */
+            --light: #ffffff;
+            --gray: #f5f5f5;
+            --gray-dark: #616161;
+            --success: #2a9d8f;
+            --warning: #FFA000;
+            --danger: #D32F2F;
+            --border-radius: 12px;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--secondary); /* Light green background */
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark); /* Black text */
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button, .btn {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .bg-alt {
+            background-color: var(--light); /* White background for sections */
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            position: relative;
+            margin: 0 1rem;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+            color: var(--dark); /* Black text */
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 200px;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+        
+        nav ul li:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown li {
+            margin: 0.5rem 0;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-action-btn {
+            margin-left: 1rem;
+            font-size: 1.2rem;
+            position: relative;
+            color: var(--dark); /* Black icons */
+            transition: var(--transition);
+        }
+        
+        .header-action-btn:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--light);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-box {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 300px;
+            padding: 1rem;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+        
+        .search-container:hover .search-box {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            outline: none;
+            transition: var(--transition);
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark); /* Black icon */
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 8rem 0 3rem;
+            background-color: var(--light);
+            margin-top: 70px;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--gray-dark);
+            transition: var(--transition);
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            margin: 0 0.5rem;
+            color: var(--gray-dark);
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-description {
+            color: var(--gray-dark);
+            max-width: 600px;
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            color: var(--dark); /* Black text */
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--accent);
+            color: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-actions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+        
+        .product-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light);
+            color: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .product-action-btn:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark); /* Black text */
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .current-price {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: var(--gray-dark);
+            margin-left: 0.5rem;
+        }
+        
+        .product-rating {
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Filter Sidebar */
+        .shop-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+        
+        .filter-sidebar {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+        
+        .filter-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-group h4 {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+        
+        .filter-options {
+            list-style: none;
+        }
+        
+        .filter-options li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .filter-options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .filter-options input {
+            margin-right: 0.5rem;
+        }
+        
+        .price-range {
+            margin-top: 0.5rem;
+        }
+        
+        .price-inputs {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+        
+        .price-inputs input {
+            width: 45%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+        }
+        
+        .filter-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .filter-btn:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Shop Controls */
+        .shop-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .sort-select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            outline: none;
+        }
+        
+        .view-options {
+            display: flex;
+        }
+        
+        .view-option {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ddd;
+            margin-left: 0.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .view-option.active {
+            background-color: var(--primary);
+            color: var(--light);
+            border-color: var(--primary);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ddd;
+            margin: 0 0.3rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .pagination-item.active {
+            background-color: var(--primary);
+            color: var(--light);
+            border-color: var(--primary);
+        }
+        
+        .pagination-item:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark); /* Black background */
+            color: var(--light);
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--light); /* White text */
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 0.8rem;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .shop-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--light);
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .dropdown {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                margin-top: 0.5rem;
+                display: none;
+            }
+            
+            nav ul li:hover .dropdown {
+                display: block;
+            }
+            
+            .shop-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .view-options {
+                align-self: flex-end;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-pen-fancy"></i>
+                Bomi.diy
+            </a>
+            
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li>
+                        <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="pens-pencils.html">Pens & Pencils</a></li>
+                            <li><a href="notebooks.html">Notebooks</a></li>
+                            <li><a href="art-supplies.html">Art Supplies</a></li>
+                            <li><a href="office-supplies.html" class="active">Office Supplies</a></li>
+                            <li><a href="school-items.html">School Items</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="best-sellers.html">Best Sellers</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="deals.html">Deals</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-container">
+                    <a href="search.html" class="header-action-btn" id="search-btn">
+                        <i class="fas fa-search"></i>
+                    </a>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search for products...">
+                    </div>
+                </div>
+                
+                <a href="profile.html" class="header-action-btn" id="profile-btn">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <a href="wishlist.html" class="header-action-btn" id="wishlist-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-count">5</span>
+                </a>
+                
+                <a href="cart.html" class="header-action-btn" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="shop.html">Shop</a>
+                <span>/</span>
+                <a href="office-supplies.html">Office Supplies</a>
+            </div>
+            <h1 class="page-title">Office Supplies</h1>
+            <p class="page-description">Discover our premium collection of office supplies designed to enhance productivity and organization in your workspace.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products bg-alt">
+        <div class="container">
+            <div class="shop-container">
+                <!-- Filter Sidebar -->
+                <div class="filter-sidebar">
+                    <h3 class="filter-title">Filter Products</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Categories</h4>
+                        <ul class="filter-options">
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="desk-organizers"> Desk Organizers
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="filing-storage"> Filing & Storage
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="writing-supplies"> Writing Supplies
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="paper-products"> Paper Products
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="presentation"> Presentation Supplies
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="price-range">
+                            <input type="range" min="0" max="100" value="50" class="slider" id="price-range">
+                        </div>
+                        <div class="price-inputs">
+                            <input type="number" placeholder="Min" value="0">
+                            <input type="number" placeholder="Max" value="100">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Brand</h4>
+                        <ul class="filter-options">
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="brand" value="bomi"> Bomi.diy
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="brand" value="moleskine"> Moleskine
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="brand" value="staedtler"> Staedtler
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="brand" value="pilot"> Pilot
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <button class="filter-btn">Apply Filters</button>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="products-content">
+                    <div class="shop-controls">
+                        <div class="results-count">Showing 12 of 48 products</div>
+                        <div class="sort-container">
+                            <label for="sort-select">Sort by:</label>
+                            <select class="sort-select" id="sort-select">
+                                <option value="popularity">Popularity</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="newest">Newest First</option>
+                                <option value="rating">Customer Rating</option>
+                            </select>
+                        </div>
+                        <div class="view-options">
+                            <div class="view-option active" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </div>
+                            <div class="view-option" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-badge">Sale</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Desk Organizer Set">
+                                <div class="product-actions">
+                                    <button class="product-action-btn" data-action="wishlist"><i class="fas fa-heart"></i></button>
+                                    <button class="product-action-btn" data-action="quickview"><i class="fas fa-search"></i></button>
+                                    <button class="product-action-btn" data-action="addtocart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Desk Organizer Set</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$27.99</span>
+                                    <span class="old-price">$34.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="File Folders">
+                                <div class="product-actions">
+                                    <button class="product-action-btn" data-action="wishlist"><i class="fas fa-heart"></i></button>
+                                    <button class="product-action-btn" data-action="quickview"><i class="fas fa-search"></i></button>
+                                    <button class="product-action-btn" data-action="addtocart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Premium File Folders</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$12.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-badge">New</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1570211776045-af3a510c6353?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Desk Accessories">
+                                <div class="product-actions">
+                                    <button class="product-action-btn" data-action="wishlist"><i class="fas fa-heart"></i></button>
+                                    <button class="product-action-btn" data-action="quickview"><i class="fas fa-search"></i></button>
+                                    <button class="product-action-btn" data-action="addtocart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Desk Accessories Set</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$45.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1530883384668-db9a5d979c9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Stapler">
+                                <div class="product-actions">
+                                    <button class="product-action-btn" data-action="wishlist"><i class="fas fa-heart"></i></button>
+                                    <button class="product-action-btn" data-action="quickview"><i class="fas fa-search"></i></button>
+                                    <button class="product-action-btn" data-action="addtocart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Heavy Duty Stapler</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$18.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-badge">Sale</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pen Holder">
+                                <div class="product-actions">
+                                    <button class="product-action-btn" data-action="wishlist"><i class="fas fa-heart"></i></button>
+                                    <button class="product-action-btn" data-action="quickview"><i class="fas fa-search"></i></button>
+                                    <button class="product-action-btn" data-action="addtocart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Leather Pen Holder</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$22.99</span>
+                                    <span class="old-price">$29.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Paper Clips">
+                                <div class="product-actions">
+                                    <button class="product-action-btn" data-action="wishlist"><i class="fas fa-heart"></i></button>
+                                    <button class="product-action-btn" data-action="quickview"><i class="fas fa-search"></i></button>
+                                    <button class="product-action-btn" data-action="addtocart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Assorted Paper Clips</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$8.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-badge">New</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d5a52?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Desk Lamp">
+                                <div class="product-actions">
+                                    <button class="product-action-btn" data-action="wishlist"><i class="fas fa-heart"></i></button>
+                                    <button class="product-action-btn" data-action="quickview"><i class="fas fa-search"></i></button>
+                                    <button class="product-action-btn" data-action="addtocart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">LED Desk Lamp</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$39.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1596466596120-2a8e4b5d1a51?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sticky Notes">
+                                <div class="product-actions">
+                                    <button class="product-action-btn" data-action="wishlist"><i class="fas fa-heart"></i></button>
+                                    <button class="product-action-btn" data-action="quickview"><i class="fas fa-search"></i></button>
+                                    <button class="product-action-btn" data-action="addtocart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Colorful Sticky Notes</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$6.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pagination">
+                        <div class="pagination-item active">1</div>
+                        <div class="pagination-item">2</div>
+                        <div class="pagination-item">3</div>
+                        <div class="pagination-item">4</div>
+                        <div class="pagination-item">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Stay updated with our latest products, exclusive offers, and creative inspiration.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Your email address">
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Bomi.diy</h3>
+                    <p>Premium stationery for creative minds. We offer the finest writing instruments, journals, and art supplies.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/bomi.diy" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/bomi.diy" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://pinterest.com/bomi.diy" class="social-link"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://twitter.com/bomi.diy" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="store-locator.html">Store Locator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="shipping-returns.html">Shipping & Returns</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="security.html">Secure Shopping</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>bomi.diy@gmail.com</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 9137687344</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Stationery Street, Creative City</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bomi.diy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const nav = document.querySelector('nav');
+            
+            mobileToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+                mobileToggle.querySelector('i').classList.toggle('fa-bars');
+                mobileToggle.querySelector('i').classList.toggle('fa-times');
+            });
+            
+            // Add to cart animation
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const cartCount = document.querySelector('#cart-btn .cart-count');
+            let count = 3;
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.innerHTML = 'Added to Cart <i class="fas fa-check"></i>';
+                    this.style.backgroundColor = 'var(--success)';
+                    
+                    count++;
+                    cartCount.textContent = count;
+                    cartCount.classList.add('animate-bounce');
+                    
+                    setTimeout(() => {
+                        cartCount.classList.remove('animate-bounce');
+                    }, 1000);
+                    
+                    // Reset button after 2 seconds
+                    setTimeout(() => {
+                        this.innerHTML = 'Add to Cart';
+                        this.style.backgroundColor = 'var(--primary)';
+                    }, 2000);
+                });
+            });
+            
+            // Product action buttons
+            const productActionBtns = document.querySelectorAll('.product-action-btn');
+            
+            productActionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    
+                    switch(action) {
+                        case 'wishlist':
+                            this.classList.add('animate-spin');
+                            setTimeout(() => {
+                                this.classList.remove('animate-spin');
+                            }, 1000);
+                            
+                            const wishlistCount = document.querySelector('#wishlist-btn .cart-count');
+                            let wishlistCountValue = parseInt(wishlistCount.textContent);
+                            wishlistCountValue++;
+                            wishlistCount.textContent = wishlistCountValue;
+                            wishlistCount.classList.add('animate-bounce');
+                            
+                            setTimeout(() => {
+                                wishlistCount.classList.remove('animate-bounce');
+                            }, 1000);
+                            
+                            alert('Added to wishlist!');
+                            break;
+                            
+                        case 'quickview':
+                            const productCard = this.closest('.product-card');
+                            const productTitle = productCard.querySelector('.product-title').textContent;
+                            const productPrice = productCard.querySelector('.current-price').textContent;
+                            const productImage = productCard.querySelector('img').src;
+                            
+                            alert(`Quick view of: ${productTitle} - ${productPrice}`);
+                            break;
+                            
+                        case 'addtocart':
+                            this.classList.add('animate-bounce');
+                            setTimeout(() => {
+                                this.classList.remove('animate-bounce');
+                            }, 1000);
+                            
+                            count++;
+                            cartCount.textContent = count;
+                            cartCount.classList.add('animate-bounce');
+                            
+                            setTimeout(() => {
+                                cartCount.classList.remove('animate-bounce');
+                            }, 1000);
+                            
+                            alert('Added to cart!');
+                            break;
+                    }
+                });
+            });
+            
+            // View options toggle
+            const viewOptions = document.querySelectorAll('.view-option');
+            const productsGrid = document.querySelector('.products-grid');
+            
+            viewOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    viewOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    if (this.getAttribute('data-view') === 'list') {
+                        productsGrid.classList.add('list-view');
+                    } else {
+                        productsGrid.classList.remove('list-view');
+                    }
+                });
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('.newsletter-input');
+                
+                if (emailInput.value) {
+                    this.querySelector('.newsletter-btn').innerHTML = 'Subscribed <i class="fas fa-check"></i>';
+                    this.querySelector('.newsletter-btn').style.backgroundColor = 'var(--success)';
+                    
+                    setTimeout(() => {
+                        alert('Thank you for subscribing!');
+                        this.reset();
+                        this.querySelector('.newsletter-btn').innerHTML = 'Subscribe';
+                        this.querySelector('.newsletter-btn').style.backgroundColor = 'var(--dark)';
+                    }, 1000);
+                }
+            });
+            
+            // Filter button
+            const filterBtn = document.querySelector('.filter-btn');
+            
+            filterBtn.addEventListener('click', function() {
+                this.innerHTML = 'Applying Filters <i class="fas fa-spinner fa-spin"></i>';
+                
+                setTimeout(() => {
+                    this.innerHTML = 'Filters Applied <i class="fas fa-check"></i>';
+                    this.style.backgroundColor = 'var(--success)';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = 'Apply Filters';
+                        this.style.backgroundColor = 'var(--primary)';
+                        alert('Filters applied successfully!');
+                    }, 1500);
+                }, 1000);
+            });
+            
+            // Pagination
+            const paginationItems = document.querySelectorAll('.pagination-item');
+            
+            paginationItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (!this.classList.contains('active')) {
+                        paginationItems.forEach(i => i.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Simulate page loading
+                        const productsContent = document.querySelector('.products-content');
+                        productsContent.style.opacity = '0.5';
+                        
+                        setTimeout(() => {
+                            productsContent.style.opacity = '1';
+                        }, 500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

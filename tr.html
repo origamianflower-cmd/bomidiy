@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bomi.diy | Premium Stationery & Craft Supplies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #bee058; /* Changed to green */
+            --primary-dark: #a0c44a; /* Darker green */
+            --secondary: #e8f5e9; /* Light green background */
+            --accent: #bee058 ; /* Darker green accent */
+            --dark: #000000; /* Changed to black */
+            --light: #ffffff;
+            --gray: #f5f5f5;
+            --gray-dark: #616161;
+            --success: #2a9d8f;
+            --warning: #FFA000;
+            --danger: #D32F2F;
+            --border-radius: 12px;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--secondary); /* Light green background */
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark); /* Black text */
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button, .btn {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .bg-alt {
+            background-color: var(--light); /* White background for sections */
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            position: relative;
+            margin: 0 1rem;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+            color: var(--dark); /* Black text */
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-action-btn {
+            margin-left: 1rem;
+            font-size: 1.2rem;
+            position: relative;
+            color: var(--dark); /* Black icons */
+            transition: var(--transition);
+        }
+        
+        .header-action-btn:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--light);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark); /* Black icon */
+        }
+        
+        /* Navigation Enhancement */
+        nav ul li a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #bee058 0%, #a0c44a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 10;
+            text-align: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--light);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--light);
+            color: var(--light);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .hero-nav {
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 20;
+        }
+        
+        .hero-nav-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .hero-nav-btn.active {
+            background-color: var(--light);
+            transform: scale(1.2);
+        }
+        
+        /* Hero Pattern */
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                margin: 0.5rem 0;
+            }
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            color: var(--dark); /* Black text */
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--accent);
+            color: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark); /* Black text */
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .current-price {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: var(--gray-dark);
+            margin-left: 0.5rem;
+        }
+        
+        .product-rating {
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+            text-align: center;
+            display: block;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Categories Section */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .category-card {
+            position: relative;
+            height: 200px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            color: var(--light);
+        }
+        
+        .category-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        /* Product Features Section */
+        .features {
+            background-color: var(--light); /* White background */
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--secondary); /* Light green background */
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark); /* Black text */
+        }
+        
+        .feature-description {
+            color: var(--gray-dark);
+        }
+        
+        /* Video Section */
+        .video-section {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .video-section video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--light);
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .video-overlay h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+        
+        .video-overlay p {
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--light);
+        }
+        
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .blog-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background-color: var(--light); /* White background */
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-date {
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark); /* Black text */
+        }
+        
+        .blog-excerpt {
+            margin-bottom: 1.5rem;
+            color: var(--gray-dark);
+        }
+        
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .read-more i {
+            margin-left: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--light);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .newsletter-btn {
+            padding: 0 1.5rem;
+            background-color: var(--dark); /* Black button */
+            color: var(--light);
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .newsletter-btn:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light); /* White background */
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background-color: var(--secondary); /* Light green background */
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-content {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            color: var(--dark); /* Black text */
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+            background-color: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #888;
+        }
+        
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-info h4 {
+            margin-bottom: 0.2rem;
+            color: var(--dark); /* Black text */
+        }
+        
+        .testimonial-info p {
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-rating {
+            color: var(--warning);
+            margin-top: 0.5rem;
+        }
+        
+        /* Instagram Section */
+        .instagram {
+            background-color: var(--secondary); /* Light green background */
+        }
+        
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .instagram-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 200px;
+        }
+        
+        .instagram-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .instagram-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .instagram-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .instagram-item:hover .instagram-overlay {
+            opacity: 1;
+        }
+        
+        .instagram-icon {
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark); /* Black background */
+            color: var(--light);
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--light); /* White text */
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 0.8rem;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Product Navigation */
+        .product-nav {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .product-nav-btn {
+            padding: 0.6rem 1.2rem;
+            margin: 0.5rem;
+            background-color: var(--light);
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .product-nav-btn:hover, .product-nav-btn.active {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .load-more-btn {
+            padding: 0.8rem 2rem;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .load-more-btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-5px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(5px);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes flip {
+            0% {
+                transform: perspective(400px) rotateY(0);
+            }
+            50% {
+                transform: perspective(400px) rotateY(180deg);
+            }
+            100% {
+                transform: perspective(400px) rotateY(360deg);
+            }
+        }
+        
+        /* Animation Classes */
+        .animate-bounce {
+            animation: bounce 1s;
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .animate-spin {
+            animation: spin 2s linear infinite;
+        }
+        
+        .animate-shake {
+            animation: shake 0.5s;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s;
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 1s;
+        }
+        
+        .animate-slideInRight {
+            animation: slideInRight 1s;
+        }
+        
+        .animate-zoomIn {
+            animation: zoomIn 1s;
+        }
+        
+        .animate-flip {
+            animation: flip 2s;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content {
+                margin-left: 5%;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--light);
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .hero-content {
+                margin: 0 auto;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 1rem;
+            }
+            
+            .newsletter-btn {
+                border-radius: 50px;
+                padding: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .video-overlay h2 {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 30px;
+            font-weight: 700;
+        }
+        
+        .logo img {
+            height: 70px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            color: #bee058 ;
+        }
+        
+        /* Quick View Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        .modal-content {
+            position: relative;
+            background-color: var(--light);
+            margin: 5% auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 800px;
+            border-radius: var(--border-radius);
+            animation: zoomIn 0.3s;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: var(--dark);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent);
+        }
+        
+        .quick-view-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .quick-view-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .quick-view-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+        }
+        
+        .quick-view-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            z-index: 1002;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <img src="https://i.postimg.cc/L8CdjTyd/diy-removebg-preview.png" alt="Bomi.diy Logo">
+                <span class="logo-text">Bomi.diy</span>
+            </a>
+            
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="best-sellers.html">Best Sellers</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="deals.html">Deals</a></li>
+                    <li><a href="blog.html">Blogs</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="search.html" class="header-action-btn" id="search-btn">
+                    <i class="fas fa-search"></i>
+                </a>
+                
+                <a href="profile.html" class="header-action-btn" id="profile-btn">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <a href="wishlist.html" class="header-action-btn" id="wishlist-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-count">5</span>
+                </a>
+                
+                <a href="cart.html" class="header-action-btn" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1530982011887-3cc11cc85693?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <div class="hero-content">
+                    <h1>Premium Stationery for Creative Minds</h1>
+                    <p>Discover our collection of high-quality stationery that inspires creativity and productivity.</p>
+                    <div class="hero-buttons">
+                        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                        <a href="collections.html" class="btn btn-outline">View Collections</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <div class="hero-content">
+                    <h1>New Arrivals Just For You</h1>
+                    <p>Check out our latest collection of art supplies and stationery items.</p>
+                    <div class="hero-buttons">
+                        <a href="new-arrivals.html" class="btn btn-primary">New Arrivals</a>
+                        <a href="deals.html" class="btn btn-outline">Special Deals</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1458501534264-7d326fa0ca04?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <div class="hero-content">
+                    <h1>Back to School Essentials</h1>
+                    <p>Get ready for the school year with our premium school supplies collection.</p>
+                    <div class="hero-buttons">
+                        <a href="school.html" class="btn btn-primary">School Supplies</a>
+                        <a href="deals.html" class="btn btn-outline">View Discounts</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <div class="hero-content">
+                    <h1>Art Supplies for Professionals</h1>
+                    <p>Explore our professional-grade art materials for your next masterpiece.</p>
+                    <div class="hero-buttons">
+                        <a href="art-supplies.html" class="btn btn-primary">Art Supplies</a>
+                        <a href="tutorials.html" class="btn btn-outline">View Tutorials</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-nav">
+            <div class="hero-nav-btn active" data-slide="0"></div>
+            <div class="hero-nav-btn" data-slide="1"></div>
+            <div class="hero-nav-btn" data-slide="2"></div>
+            <div class="hero-nav-btn" data-slide="3"></div>
+        </div>
+        
+        <div class="hero-pattern"></div>
+    </section>
+    
+    <!-- Featured Categories -->
+    <section class="categories bg-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Shop by Category</h2>
+            </div>
+            
+            <div class="categories-grid">
+                <a href="pens-pencils.html" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1561570544-61a5635ee7ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Writing Instruments">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Writing Instruments</h3>
+                    </div>
+                </a>
+                
+                <a href="notebooks.html" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1531346680769-a1d79b57de5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Notebooks & Journals">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Notebooks & Journals</h3>
+                    </div>
+                </a>
+                
+                <a href="art-supplies.html" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Art Supplies">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Art Supplies</h3>
+                    </div>
+                </a>
+                
+                <a href="office-supplies.html" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Office Supplies">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Office Supplies</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Bomi.diy</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card animate-float">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="feature-title">Free Shipping</h3>
+                    <p class="feature-description">Free shipping on all orders over ₹500. Fast delivery to your doorstep.</p>
+                </div>
+                
+                <div class="feature-card animate-float" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="feature-title">Quality Guarantee</h3>
+                    <p class="feature-description">All our products are carefully selected for their premium quality.</p>
+                </div>
+                
+                <div class="feature-card animate-float" style="animation-delay: 0.4s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3 class="feature-title">Easy Returns</h3>
+                    <p class="feature-description">Not satisfied? Return within 30 days for a full refund.</p>
+                </div>
+                
+                <div class="feature-card animate-float" style="animation-delay: 0.6s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="feature-title">24/7 Support</h3>
+                    <p class="feature-description">Our customer service team is always ready to help you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products bg-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bestsellers</h2>
+            </div>
+            
+            <div class="product-nav">
+                <button class="product-nav-btn active" data-category="all">All</button>
+                <button class="product-nav-btn" data-category="writing">Writing</button>
+                <button class="product-nav-btn" data-category="art">Art Supplies</button>
+                <button class="product-nav-btn" data-category="office">Office</button>
+                <button class="product-nav-btn" data-category="school">School</button>
+            </div>
+            
+            <div class="products-grid" id="products-container">
+                <!-- Products will be loaded here -->
+            </div>
+            
+            <div class="load-more-container">
+                <button class="load-more-btn" id="load-more">Load More Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <video autoplay muted loop>
+            <source src="https://player.vimeo.com/external/370331493.sd.mp4?s=ada719b5a8e8c7c7e5c6c063d5c737e55ae31bb5&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+        <div class="video-overlay">
+            <h2>Discover the Art of Writing</h2>
+            <p>Watch our premium stationery in action and get inspired to create your next masterpiece.</p>
+            <a href="blog.html" class="btn btn-primary">Watch More</a>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="products bg-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>New Arrivals</h2>
+            </div>
+            
+            <div class="products-grid" id="new-arrivals-container">
+                <!-- New arrivals will be loaded here -->
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="new-arrivals.html" class="btn btn-primary">View All New Arrivals</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "The quality of these stationery products is exceptional. I've been using Bomi.diy for all my art projects and the results are always stunning!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Professional Artist</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "As a writer, I'm very particular about my writing instruments. Bomi.diy has the best collection of fountain pens I've ever used. Smooth writing experience every time!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Michael Chen</h4>
+                            <p>Author</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "The customer service at Bomi.diy is outstanding. They helped me choose the perfect set of watercolors for my needs, and the results have been amazing!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="Emily Rodriguez">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Art Teacher</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog bg-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>From Our Blog</h2>
+            </div>
+            
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">June 15, 2023</div>
+                        <h3 class="blog-title">The Art of Hand Lettering: A Beginner's Guide</h3>
+                        <p class="blog-excerpt">Learn the basics of hand lettering and how to get started with this beautiful art form using our premium supplies.</p>
+                        <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1530016555861-3d1f3f5ca94b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">June 8, 2023</div>
+                        <h3 class="blog-title">Top 5 Journaling Techniques for Productivity</h3>
+                        <p class="blog-excerpt">Discover how journaling can boost your productivity and creativity with these effective techniques.</p>
+                        <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1544716278-e6f0b254d434?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">June 1, 2023</div>
+                        <h3 class="blog-title">Choosing the Right Paper for Your Art Project</h3>
+                        <p class="blog-excerpt">A comprehensive guide to selecting the perfect paper for different art mediums and techniques.</p>
+                        <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="blog.html" class="btn btn-primary">View All Blog Posts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section class="instagram">
+        <div class="container">
+            <div class="section-title">
+                <h2>Follow Us on Instagram</h2>
+                <p>Tag <strong>@bomi.diy</strong> for a chance to be featured!</p>
+            </div>
+            
+            <div class="instagram-grid">
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1542435503-956c469947f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <a href="https://instagram.com/bomi.diy" class="instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <a href="https://instagram.com/bomi.diy" class="instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1518843025960-d60217f226f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <a href="https://instagram.com/bomi.diy" class="instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1459369510627-9efbee1e6051?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <a href="https://instagram.com/bomi.diy" class="instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <a href="https://instagram.com/bomi.diy" class="instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1530016555861-3d1f3f5ca94b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <a href="https://instagram.com/bomi.diy" class="instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="https://instagram.com/bomi.diy" class="btn btn-primary">Follow Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Stay updated with our latest products, exclusive offers, and creative inspiration.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address">
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Bomi.diy</h3>
+                    <p>Premium stationery and craft supplies for creative minds. We offer the finest quality products to inspire your creativity.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="pens-pencils.html">Pens & Pencils</a></li>
+                        <li><a href="notebooks.html">Notebooks & Journals</a></li>
+                        <li><a href="art-supplies.html">Art Supplies</a></li>
+                        <li><a href="office-supplies.html">Office Supplies</a></li>
+                        <li><a href="school-items.html">School Items</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="stores.html">Our Stores</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="shipping.html">Shipping Policy</a></li>
+                        <li><a href="returns.html">Return Policy</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Stationery Street, Creative District, Mumbai, India</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@bomidiy.com</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Sat: 10AM - 7PM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bomi.diy. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="quick-view-content" id="quick-view-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        Product added to cart successfully!
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                title: "Premium Fountain Pen",
+                price: 3499,
+                oldPrice: 4299,
+                image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "writing",
+                rating: 4.5,
+                badge: "Sale",
+                description: "A premium fountain pen with smooth ink flow and elegant design. Perfect for writing enthusiasts and professionals."
+            },
+            {
+                id: 2,
+                title: "Leather Journal",
+                price: 2599,
+                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "writing",
+                rating: 5,
+                description: "Handcrafted leather journal with high-quality paper. Ideal for journaling, sketching, and note-taking."
+            },
+            {
+                id: 3,
+                title: "Watercolor Set",
+                price: 3199,
+                image: "https://images.unsplash.com/photo-1622401295730-baae5fafff2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "art",
+                rating: 5,
+                badge: "New",
+                description: "Professional watercolor set with 24 vibrant colors. Includes brush and mixing palette."
+            },
+            {
+                id: 4,
+                title: "Desk Organizer",
+                price: 2099,
+                image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "office",
+                rating: 4,
+                description: "Wooden desk organizer with multiple compartments. Keeps your workspace tidy and efficient."
+            },
+            {
+                id: 5,
+                title: "Complete School Kit",
+                price: 1499,
+                oldPrice: 1899,
+                image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "school",
+                rating: 4.5,
+                badge: "Sale",
+                description: "Complete school kit with all essential supplies. Includes pens, pencils, erasers, and more."
+            },
+            {
+                id: 6,
+                title: "Ballpoint Pen Set",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "writing",
+                rating: 4,
+                description: "Set of 12 smooth-writing ballpoint pens in various colors. Perfect for everyday use."
+            },
+            {
+                id: 7,
+                title: "Sketchbook Set",
+                price: 1299,
+                image: "https://images.unsplash.com/photo-1542435503-956c469947f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "art",
+                rating: 4.5,
+                badge: "New",
+                description: "Set of 3 high-quality sketchbooks with different paper textures. Ideal for various art techniques."
+            },
+            {
+                id: 8,
+                title: "File Organizer",
+                price: 1599,
+                image: "https://images.unsplash.com/photo-1570211776045-af3a510c6353?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "office",
+                rating: 4,
+                description: "Multi-compartment file organizer for documents and folders. Helps maintain an organized workspace."
+            },
+            {
+                id: 9,
+                title: "Calligraphy Set",
+                price: 2899,
+                image: "https://images.unsplash.com/photo-1596466596120-2a8e4b5d1a51?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "art",
+                rating: 4,
+                badge: "New",
+                description: "Complete calligraphy set with various nibs, ink, and practice sheets. Perfect for beginners and experts."
+            },
+            {
+                id: 10,
+                title: "Minimalist Notebook",
+                price: 1899,
+                image: "https://images.unsplash.com/photo-1599403499671-10fcabdf35a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "writing",
+                rating: 4.5,
+                badge: "New",
+                description: "Elegant minimalist notebook with premium paper. Simple design for focused writing and sketching."
+            },
+            {
+                id: 11,
+                title: "Desk Accessories",
+                price: 3499,
+                image: "https://images.unsplash.com/photo-1570211776045-af3a510c6353?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "office",
+                rating: 5,
+                badge: "New",
+                description: "Premium desk accessories set including pen holder, letter tray, and document organizer."
+            },
+            {
+                id: 12,
+                title: "Marker Set",
+                price: 2499,
+                image: "https://images.unsplash.com/photo-1594015979878-c5ac4a9b4376?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "art",
+                rating: 4,
+                badge: "New",
+                description: "Professional marker set with 36 colors. Dual tips for precise and broad strokes."
+            },
+            {
+                id: 13,
+                title: "Gel Pen Collection",
+                price: 1299,
+                oldPrice: 1599,
+                image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "writing",
+                rating: 4.5,
+                badge: "Sale",
+                description: "Collection of 24 smooth-writing gel pens in vibrant colors. Perfect for note-taking and creative projects."
+            },
+            {
+                id: 14,
+                title: "Oil Pastel Set",
+                price: 2199,
+                image: "https://images.unsplash.com/photo-1622401295730-baae5fafff2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "art",
+                rating: 4,
+                description: "Professional oil pastel set with 48 colors. Rich pigments for vibrant artwork."
+            },
+            {
+                id: 15,
+                title: "Executive Pen Set",
+                price: 4599,
+                oldPrice: 5299,
+                image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                category: "office",
+                rating: 5,
+                badge: "Sale",
+                description: "Luxury executive pen set with fountain pen, ballpoint pen, and mechanical pencil. Elegant gift option."
+            }
+        ];
+
+        // New Arrivals (last 4 products)
+        const newArrivals = products.slice(-4);
+
+        // DOM Elements
+        const productsContainer = document.getElementById('products-container');
+        const newArrivalsContainer = document.getElementById('new-arrivals-container');
+        const loadMoreBtn = document.getElementById('load-more');
+        const productNavBtns = document.querySelectorAll('.product-nav-btn');
+        const modal = document.getElementById('quick-view-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const quickViewContent = document.getElementById('quick-view-content');
+        const toast = document.getElementById('toast');
+
+        // Variables
+        let currentProducts = products.slice(0, 8); // Initially show 8 products
+        let currentCategory = 'all';
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts(currentProducts);
+            renderNewArrivals();
+            initHeroSlider();
+            initEventListeners();
+        });
+
+        // Render products to the container
+        function renderProducts(productsToRender) {
+            productsContainer.innerHTML = '';
+            
+            productsToRender.forEach(product => {
+                const productCard = createProductCard(product);
+                productsContainer.appendChild(productCard);
+            });
+        }
+
+        // Render new arrivals
+        function renderNewArrivals() {
+            newArrivalsContainer.innerHTML = '';
+            
+            newArrivals.forEach(product => {
+                const productCard = createProductCard(product);
+                newArrivalsContainer.appendChild(productCard);
+            });
+        }
+
+        // Create product card HTML
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.setAttribute('data-category', product.category);
+            
+            let badgeHTML = '';
+            if (product.badge) {
+                badgeHTML = `<div class="product-badge">${product.badge}</div>`;
+            }
+            
+            let oldPriceHTML = '';
+            if (product.oldPrice) {
+                oldPriceHTML = `<span class="old-price">₹${product.oldPrice}</span>`;
+            }
+            
+            // Generate star rating HTML
+            let ratingHTML = '';
+            const fullStars = Math.floor(product.rating);
+            const hasHalfStar = product.rating % 1 !== 0;
+            
+            for (let i = 0; i < fullStars; i++) {
+                ratingHTML += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                ratingHTML += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const remainingStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < remainingStars; i++) {
+                ratingHTML += '<i class="far fa-star"></i>';
+            }
+            
+            card.innerHTML = `
+                ${badgeHTML}
+                <div class="product-image" data-product-id="${product.id}">
+                    <img src="${product.image}" alt="${product.title}">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">${product.title}</h3>
+                    <div class="product-price">
+                        <span class="current-price">₹${product.price}</span>
+                        ${oldPriceHTML}
+                    </div>
+                    <div class="product-rating">
+                        ${ratingHTML}
+                    </div>
+                    <button class="add-to-cart" data-product-id="${product.id}">Add to Cart</button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Initialize hero slider
+        function initHeroSlider() {
+            const slides = document.querySelectorAll('.hero-slide');
+            const buttons = document.querySelectorAll('.hero-nav-btn');
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                buttons.forEach(button => button.classList.remove('active'));
+                
+                slides[index].classList.add('active');
+                buttons[index].classList.add('active');
+                currentSlide = index;
+            }
+            
+            // Auto slide change
+            setInterval(() => {
+                let nextSlide = (currentSlide + 1) % slides.length;
+                showSlide(nextSlide);
+            }, 5000);
+            
+            // Button click events
+            buttons.forEach((button, index) => {
+                button.addEventListener('click', () => {
+                    showSlide(index);
+                });
+            });
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Mobile menu toggle
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const nav = document.querySelector('nav');
+            
+            mobileToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+            
+            // Product category filtering
+            productNavBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    productNavBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    currentCategory = btn.getAttribute('data-category');
+                    
+                    // Filter products
+                    let filteredProducts;
+                    if (currentCategory === 'all') {
+                        filteredProducts = products.slice(0, 8);
+                    } else {
+                        filteredProducts = products.filter(product => product.category === currentCategory).slice(0, 8);
+                    }
+                    
+                    currentProducts = filteredProducts;
+                    renderProducts(currentProducts);
+                });
+            });
+            
+            // Load more products
+            loadMoreBtn.addEventListener('click', () => {
+                let moreProducts;
+                if (currentCategory === 'all') {
+                    moreProducts = products.slice(currentProducts.length, currentProducts.length + 4);
+                } else {
+                    const categoryProducts = products.filter(product => product.category === currentCategory);
+                    moreProducts = categoryProducts.slice(currentProducts.length, currentProducts.length + 4);
+                }
+                
+                if (moreProducts.length > 0) {
+                    moreProducts.forEach(product => {
+                        const productCard = createProductCard(product);
+                        productsContainer.appendChild(productCard);
+                    });
+                    
+                    currentProducts = [...currentProducts, ...moreProducts];
+                } else {
+                    loadMoreBtn.textContent = 'No More Products';
+                    loadMoreBtn.disabled = true;
+                }
+            });
+            
+            // Quick view functionality
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.product-image')) {
+                    const productId = e.target.closest('.product-image').getAttribute('data-product-id');
+                    const product = products.find(p => p.id == productId);
+                    showQuickView(product);
+                }
+            });
+            
+            // Close modal
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Add to cart functionality
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('add-to-cart')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const productId = e.target.getAttribute('data-product-id');
+                    const product = products.find(p => p.id == productId);
+                    
+                    addToCart(product);
+                }
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = newsletterForm.querySelector('input').value;
+                
+                if (email) {
+                    alert(`Thank you for subscribing with: ${email}`);
+                    newsletterForm.reset();
+                }
+            });
+        }
+
+        // Show quick view modal
+        function showQuickView(product) {
+            let oldPriceHTML = '';
+            if (product.oldPrice) {
+                oldPriceHTML = `<span class="old-price">₹${product.oldPrice}</span>`;
+            }
+            
+            // Generate star rating HTML
+            let ratingHTML = '';
+            const fullStars = Math.floor(product.rating);
+            const hasHalfStar = product.rating % 1 !== 0;
+            
+            for (let i = 0; i < fullStars; i++) {
+                ratingHTML += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                ratingHTML += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const remainingStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < remainingStars; i++) {
+                ratingHTML += '<i class="far fa-star"></i>';
+            }
+            
+            quickViewContent.innerHTML = `
+                <div class="quick-view-image">
+                    <img src="${product.image}" alt="${product.title}">
+                </div>
+                <div class="quick-view-info">
+                    <h2>${product.title}</h2>
+                    <div class="product-price">
+                        <span class="current-price">₹${product.price}</span>
+                        ${oldPriceHTML}
+                    </div>
+                    <div class="product-rating">
+                        ${ratingHTML}
+                    </div>
+                    <p>${product.description}</p>
+                    <button class="add-to-cart btn-primary" data-product-id="${product.id}" style="margin-top: 1rem;">Add to Cart</button>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // Add to cart function
+        function addToCart(product) {
+            const cartCount = document.querySelector('#cart-btn .cart-count');
+            let count = parseInt(cartCount.textContent);
+            count++;
+            cartCount.textContent = count;
+            
+            // Show toast notification
+            showToast('Product added to cart!');
+            
+            // You would typically add the product to a cart array or send to a server here
+            console.log('Added to cart:', product);
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

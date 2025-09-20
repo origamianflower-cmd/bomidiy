@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Locator | Bomi.diy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Reuse existing styles from main CSS */
+        :root {
+            --primary: #bee058;
+            --secondary: #e8f5e9;
+            --accent: #bee058;
+            --dark: #000000;
+            --light: #ffffff;
+            --gray: #f5f5f5;
+            --gray-dark: #616161;
+            --success: #2a9d8f;
+            --warning: #FFA000;
+            --danger: #D32F2F;
+            --border-radius: 12px;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--secondary);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button, .btn {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .bg-alt {
+            background-color: var(--light);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header Styles (reused from main site) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            position: relative;
+            margin: 0 1rem;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-action-btn {
+            margin-left: 1rem;
+            font-size: 1.2rem;
+            position: relative;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .header-action-btn:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--light);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        /* Store Locator Specific Styles */
+        .store-locator-hero {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light);
+            margin-top: 80px;
+        }
+        
+        .store-locator-hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+        
+        .store-locator-hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .locator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem auto;
+        }
+        
+        .store-finder {
+            flex: 1;
+            min-width: 300px;
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .store-map {
+            flex: 2;
+            min-width: 300px;
+            height: 500px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-dark);
+        }
+        
+        .filter-options {
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .filter-checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            margin-right: 1rem;
+        }
+        
+        .filter-checkbox input {
+            margin-right: 0.5rem;
+        }
+        
+        .store-list {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        .store-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .store-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .store-list::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        .store-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: var(--border-radius);
+        }
+        
+        .store-item:hover {
+            background-color: var(--secondary);
+        }
+        
+        .store-item.active {
+            background-color: var(--secondary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .store-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--dark);
+        }
+        
+        .store-address {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .store-hours {
+            font-size: 0.8rem;
+            color: var(--gray-dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .store-hours i {
+            margin-right: 0.3rem;
+        }
+        
+        .store-status {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        .status-open {
+            background-color: #e8f5e9;
+            color: var(--accent);
+        }
+        
+        .status-closed {
+            background-color: #ffebee;
+            color: var(--danger);
+        }
+        
+        .store-details {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .selected-store {
+            display: none;
+        }
+        
+        .selected-store.active {
+            display: block;
+        }
+        
+        .selected-store-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .selected-store-address {
+            margin-bottom: 1rem;
+            color: var(--gray-dark);
+        }
+        
+        .store-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .store-feature {
+            background-color: var(--secondary);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .store-feature i {
+            margin-right: 0.3rem;
+        }
+        
+        .store-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .store-action-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .store-action-btn i {
+            margin-right: 0.5rem;
+        }
+        
+        .btn-direction {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .btn-direction:hover {
+            background-color: var(--accent);
+        }
+        
+        .btn-call {
+            background-color: var(--light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-call:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        /* All Stores Section */
+        .all-stores {
+            background-color: var(--light);
+        }
+        
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .store-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .store-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .store-card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .store-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .store-card:hover .store-card-image img {
+            transform: scale(1.05);
+        }
+        
+        .store-card-content {
+            padding: 1.5rem;
+        }
+        
+        .store-card-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .store-card-address {
+            color: var(--gray-dark);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .store-card-hours {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .store-card-action {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .store-card-action:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .store-locator-hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--light);
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .store-locator-hero {
+                height: 300px;
+                margin-top: 70px;
+            }
+            
+            .store-locator-hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .locator-container {
+                flex-direction: column;
+            }
+            
+            .store-map {
+                order: 1;
+            }
+            
+            .store-finder {
+                order: 2;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .store-locator-hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .store-locator-hero-content p {
+                font-size: 1rem;
+            }
+            
+            .store-actions {
+                flex-direction: column;
+            }
+            
+            .store-action-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-pen-fancy"></i>
+                Bomi.diy
+            </a>
+            
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="best-sellers.html">Best Sellers</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="deals.html">Deals</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="store-locator.html" class="active">Store Locator</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="search.html" class="header-action-btn" id="search-btn">
+                    <i class="fas fa-search"></i>
+                </a>
+                
+                <a href="profile.html" class="header-action-btn" id="profile-btn">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <a href="wishlist.html" class="header-action-btn" id="wishlist-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-count">5</span>
+                </a>
+                
+                <a href="cart.html" class="header-action-btn" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="store-locator-hero">
+        <div class="container">
+            <div class="store-locator-hero-content">
+                <h1>Find a Bomi.diy Store Near You</h1>
+                <p>Visit our physical stores to experience our premium stationery and craft supplies in person. Our knowledgeable staff is ready to assist you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Locator Section -->
+    <section class="bg-alt">
+        <div class="container">
+            <div class="locator-container">
+                <div class="store-finder">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="store-search" placeholder="Search by city, zip code, or address">
+                    </div>
+                    
+                    <div class="filter-options">
+                        <span class="filter-title">Filter by Services:</span>
+                        <div class="filter-checkboxes">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="filter" value="workshops" checked> Workshops
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="filter" value="gift-wrapping" checked> Gift Wrapping
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="filter" value="customization" checked> Customization
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="store-list" id="store-list">
+                        <!-- Store items will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="store-details">
+                        <div class="selected-store" id="selected-store">
+                            <h3 class="selected-store-name" id="selected-store-name"></h3>
+                            <p class="selected-store-address" id="selected-store-address"></p>
+                            <p class="store-hours" id="selected-store-hours"></p>
+                            <span class="store-status" id="selected-store-status"></span>
+                            
+                            <div class="store-features" id="selected-store-features">
+                                <!-- Features will be populated by JavaScript -->
+                            </div>
+                            
+                            <div class="store-actions">
+                                <a href="#" class="store-action-btn btn-direction" id="direction-btn">
+                                    <i class="fas fa-directions"></i> Get Directions
+                                </a>
+                                <a href="#" class="store-action-btn btn-call" id="call-btn">
+                                    <i class="fas fa-phone"></i> Call Store
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="store-map">
+                    <div id="map"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Stores Section -->
+    <section class="all-stores">
+        <div class="container">
+            <div class="section-title">
+                <h2>All Bomi.diy Stores</h2>
+                <p>Explore our network of stores across the country</p>
+            </div>
+            
+            <div class="stores-grid" id="all-stores-grid">
+                <!-- Store cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (reused from main site) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Bomi.diy</h3>
+                    <p>Premium stationery for creative minds. We offer the finest writing instruments, journals, and art supplies.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/bomi.diy" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/bomi.diy" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://pinterest.com/bomi.diy" class="social-link"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://twitter.com/bomi.diy" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="store-locator.html">Store Locator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="shipping-returns.html">Shipping & Returns</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="security.html">Secure Shopping</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>bomi.diy@gmail.com</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 9137687344</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Stationery Street, Creative City</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bomi.diy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample store data
+            const stores = [
+                {
+                    id: 1,
+                    name: "Bomi.diy Downtown",
+                    address: "123 Creative Avenue, Downtown, CC 10001",
+                    lat: 40.7128,
+                    lng: -74.0060,
+                    hours: "9:00 AM - 8:00 PM",
+                    phone: "+1 (555) 123-4567",
+                    status: "open",
+                    features: ["workshops", "gift-wrapping", "customization"],
+                    image: "https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                    id: 2,
+                    name: "Bomi.diy Westside",
+                    address: "456 Artisan Boulevard, Westside, CC 10002",
+                    lat: 40.7218,
+                    lng: -74.0160,
+                    hours: "10:00 AM - 7:00 PM",
+                    phone: "+1 (555) 234-5678",
+                    status: "open",
+                    features: ["gift-wrapping", "customization"],
+                    image: "https://images.unsplash.com/photo-1596466596120-2a8e4b5d1a51?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                    id: 3,
+                    name: "Bomi.diy Uptown",
+                    address: "789 Craft Lane, Uptown, CC 10003",
+                    lat: 40.7328,
+                    lng: -74.0260,
+                    hours: "9:30 AM - 8:30 PM",
+                    phone: "+1 (555) 345-6789",
+                    status: "closed",
+                    features: ["workshops", "gift-wrapping"],
+                    image: "https://images.unsplash.com/photo-1542435503-956c469947f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                    id: 4,
+                    name: "Bomi.diy Arts District",
+                    address: "321 Design Street, Arts District, CC 10004",
+                    lat: 40.7428,
+                    lng: -74.0360,
+                    hours: "10:00 AM - 9:00 PM",
+                    phone: "+1 (555) 456-7890",
+                    status: "open",
+                    features: ["workshops", "customization"],
+                    image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                    id: 5,
+                    name: "Bomi.diy Harbor View",
+                    address: "654 Inspiration Road, Harbor View, CC 10005",
+                    lat: 40.7528,
+                    lng: -74.0460,
+                    hours: "9:00 AM - 7:00 PM",
+                    phone: "+1 (555) 567-8901",
+                    status: "open",
+                    features: ["workshops", "gift-wrapping", "customization"],
+                    image: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                    id: 6,
+                    name: "Bomi.diy Green Hills",
+                    address: "987 Eco Avenue, Green Hills, CC 10006",
+                    lat: 40.7628,
+                    lng: -74.0560,
+                    hours: "10:00 AM - 6:00 PM",
+                    phone: "+1 (555) 678-9012",
+                    status: "closed",
+                    features: ["gift-wrapping"],
+                    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                }
+            ];
+
+            // Initialize map
+            const map = L.map('map').setView([40.7128, -74.0060], 13);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            // Add markers to map
+            const markers = [];
+            stores.forEach(store => {
+                const marker = L.marker([store.lat, store.lng])
+                    .addTo(map)
+                    .bindPopup(`
+                        <strong>${store.name}</strong><br>
+                        ${store.address}<br>
+                        <span class="store-status ${store.status === 'open' ? 'status-open' : 'status-closed'}">${store.status === 'open' ? 'Open' : 'Closed'}</span>
+                    `);
+                
+                marker.storeId = store.id;
+                markers.push(marker);
+                
+                marker.on('click', function() {
+                    selectStore(store.id);
+                });
+            });
+            
+            // Populate store list
+            const storeList = document.getElementById('store-list');
+            const allStoresGrid = document.getElementById('all-stores-grid');
+            
+            function populateStoreList(filteredStores = stores) {
+                storeList.innerHTML = '';
+                allStoresGrid.innerHTML = '';
+                
+                filteredStores.forEach(store => {
+                    // Add to store list
+                    const storeItem = document.createElement('div');
+                    storeItem.className = 'store-item';
+                    storeItem.dataset.id = store.id;
+                    storeItem.innerHTML = `
+                        <div class="store-name">${store.name}</div>
+                        <div class="store-address">${store.address}</div>
+                        <div class="store-hours"><i class="far fa-clock"></i> ${store.hours}</div>
+                        <span class="store-status ${store.status === 'open' ? 'status-open' : 'status-closed'}">${store.status === 'open' ? 'Open Now' : 'Closed'}</span>
+                    `;
+                    
+                    storeItem.addEventListener('click', function() {
+                        selectStore(store.id);
+                    });
+                    
+                    storeList.appendChild(storeItem);
+                    
+                    // Add to all stores grid
+                    const storeCard = document.createElement('div');
+                    storeCard.className = 'store-card';
+                    storeCard.innerHTML = `
+                        <div class="store-card-image">
+                            <img src="${store.image}" alt="${store.name}">
+                        </div>
+                        <div class="store-card-content">
+                            <h3 class="store-card-name">${store.name}</h3>
+                            <p class="store-card-address">${store.address}</p>
+                            <div class="store-card-hours">
+                                <span><i class="far fa-clock"></i> ${store.hours}</span>
+                                <span class="store-status ${store.status === 'open' ? 'status-open' : 'status-closed'}">${store.status === 'open' ? 'Open' : 'Closed'}</span>
+                            </div>
+                            <a href="#" class="store-card-action" data-id="${store.id}">View Details</a>
+                        </div>
+                    `;
+                    
+                    storeCard.querySelector('.store-card-action').addEventListener('click', function(e) {
+                        e.preventDefault();
+                        selectStore(store.id);
+                        
+                        // Scroll to map section
+                        document.querySelector('.store-map').scrollIntoView({ behavior: 'smooth' });
+                    });
+                    
+                    allStoresGrid.appendChild(storeCard);
+                });
+            }
+            
+            populateStoreList();
+            
+            // Select store function
+            function selectStore(storeId) {
+                const store = stores.find(s => s.id === storeId);
+                if (!store) return;
+                
+                // Update store list active item
+                document.querySelectorAll('.store-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (parseInt(item.dataset.id) === storeId) {
+                        item.classList.add('active');
+                    }
+                });
+                
+                // Update selected store details
+                document.getElementById('selected-store').classList.add('active');
+                document.getElementById('selected-store-name').textContent = store.name;
+                document.getElementById('selected-store-address').textContent = store.address;
+                document.getElementById('selected-store-hours').innerHTML = `<i class="far fa-clock"></i> ${store.hours}`;
+                
+                const statusElement = document.getElementById('selected-store-status');
+                statusElement.textContent = store.status === 'open' ? 'Open Now' : 'Closed';
+                statusElement.className = `store-status ${store.status === 'open' ? 'status-open' : 'status-closed'}`;
+                
+                // Update features
+                const featuresElement = document.getElementById('selected-store-features');
+                featuresElement.innerHTML = '';
+                
+                if (store.features.includes('workshops')) {
+                    featuresElement.innerHTML += `<span class="store-feature"><i class="fas fa-paint-brush"></i> Workshops</span>`;
+                }
+                if (store.features.includes('gift-wrapping')) {
+                    featuresElement.innerHTML += `<span class="store-feature"><i class="fas fa-gift"></i> Gift Wrapping</span>`;
+                }
+                if (store.features.includes('customization')) {
+                    featuresElement.innerHTML += `<span class="store-feature"><i class="fas fa-magic"></i> Customization</span>`;
+                }
+                
+                // Update action buttons
+                document.getElementById('direction-btn').href = `https://www.google.com/maps/dir/?api=1&destination=${store.lat},${store.lng}`;
+                document.getElementById('call-btn').href = `tel:${store.phone}`;
+                
+                // Pan map to selected store
+                map.setView([store.lat, store.lng], 15);
+                
+                // Open popup for the corresponding marker
+                markers.forEach(marker => {
+                    if (marker.storeId === storeId) {
+                        marker.openPopup();
+                    }
+                });
+            }
+            
+            // Search functionality
+            const searchInput = document.getElementById('store-search');
+            searchInput.addEventListener('input', function() {
+                filterStores();
+            });
+            
+            // Filter functionality
+            const filterCheckboxes = document.querySelectorAll('input[name="filter"]');
+            filterCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', filterStores);
+            });
+            
+            function filterStores() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedFilters = Array.from(filterCheckboxes)
+                    .filter(checkbox => checkbox.checked)
+                    .map(checkbox => checkbox.value);
+                
+                const filteredStores = stores.filter(store => {
+                    // Search filter
+                    const matchesSearch = store.name.toLowerCase().includes(searchTerm) || 
+                                         store.address.toLowerCase().includes(searchTerm);
+                    
+                    // Feature filter
+                    const matchesFilters = selectedFilters.every(filter => 
+                        store.features.includes(filter)
+                    );
+                    
+                    return matchesSearch && matchesFilters;
+                });
+                
+                populateStoreList(filteredStores);
+            }
+            
+            // Mobile menu toggle
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const nav = document.querySelector('nav');
+            
+            mobileToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+                mobileToggle.querySelector('i').classList.toggle('fa-bars');
+                mobileToggle.querySelector('i').classList.toggle('fa-times');
+            });
+            
+            // Select first store by default
+            if (stores.length > 0) {
+                selectStore(stores[0].id);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Hand Lettering: A Beginner's Guide | Bomi.diy Blog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #bee058;
+            --secondary: #e8f5e9;
+            --accent: #bee058;
+            --dark: #000000;
+            --light: #ffffff;
+            --gray: #f5f5f5;
+            --gray-dark: #616161;
+            --success: #2a9d8f;
+            --warning: #FFA000;
+            --danger: #D32F2F;
+            --border-radius: 12px;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--secondary);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button, .btn {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .bg-alt {
+            background-color: var(--light);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            position: relative;
+            margin: 0 1rem;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 200px;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+        
+        nav ul li:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown li {
+            margin: 0.5rem 0;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-action-btn {
+            margin-left: 1rem;
+            font-size: 1.2rem;
+            position: relative;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .header-action-btn:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--light);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-box {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 300px;
+            padding: 1rem;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+        
+        .search-container:hover .search-box {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            outline: none;
+            transition: var(--transition);
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        /* Blog Post Hero Section */
+        .blog-post-hero {
+            height: 60vh;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1455390582262-044cdead277a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .blog-post-hero-content {
+            text-align: center;
+            color: var(--light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .blog-post-hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .blog-post-meta span {
+            margin: 0 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .blog-post-meta i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .blog-post-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+            border: 3px solid var(--light);
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+            font-size: 1.1rem;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+        
+        /* Blog Post Content */
+        .blog-post-content {
+            padding: 5rem 0;
+        }
+        
+        .blog-post-container {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .blog-post-main {
+            flex: 2;
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .blog-post-sidebar {
+            flex: 1;
+        }
+        
+        .blog-post-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .blog-post-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-post-text h2 {
+            font-size: 1.8rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+            color: var(--accent);
+        }
+        
+        .blog-post-text h3 {
+            font-size: 1.4rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .blog-post-text blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: 2rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--gray-dark);
+            font-size: 1.2rem;
+        }
+        
+        .blog-post-text ul, .blog-post-text ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-post-text li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-post-image {
+            margin: 2rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .blog-post-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .blog-post-image:hover img {
+            transform: scale(1.03);
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: var(--gray-dark);
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .post-tags {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+        
+        .post-tags span {
+            font-weight: 600;
+            margin-right: 1rem;
+            color: var(--dark);
+        }
+        
+        .post-tags a {
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .post-tags a:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .post-share {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+        
+        .post-share span {
+            font-weight: 600;
+            margin-right: 1rem;
+            color: var(--dark);
+        }
+        
+        .share-buttons {
+            display: flex;
+        }
+        
+        .share-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 0.8rem;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+        
+        .share-button:hover {
+            transform: translateY(-3px);
+            color: var(--light);
+        }
+        
+        .share-button.facebook:hover {
+            background-color: #3b5998;
+        }
+        
+        .share-button.twitter:hover {
+            background-color: #1da1f2;
+        }
+        
+        .share-button.pinterest:hover {
+            background-color: #bd081c;
+        }
+        
+        .share-button.linkedin:hover {
+            background-color: #0077b5;
+        }
+        
+        /* Author Bio */
+        .author-bio {
+            background-color: var(--secondary);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-bio-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .author-bio-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-bio-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .author-bio-content p {
+            margin-bottom: 1rem;
+            color: var(--gray-dark);
+        }
+        
+        .author-social {
+            display: flex;
+        }
+        
+        .author-social a {
+            margin-right: 1rem;
+            color: var(--gray-dark);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .author-social a:hover {
+            color: var(--primary);
+        }
+        
+        /* Navigation Between Posts */
+        .post-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .nav-previous, .nav-next {
+            display: flex;
+            align-items: center;
+            max-width: 45%;
+        }
+        
+        .nav-previous {
+            text-align: left;
+        }
+        
+        .nav-next {
+            text-align: right;
+            flex-direction: row-reverse;
+            margin-left: auto;
+        }
+        
+        .nav-arrow {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 0 1rem;
+        }
+        
+        .nav-next .nav-arrow {
+            margin: 0 0 0 1rem;
+        }
+        
+        .nav-previous .nav-arrow {
+            margin: 0 1rem 0 0;
+        }
+        
+        .nav-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-content span {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        
+        /* Related Posts */
+        .related-posts {
+            margin: 4rem 0;
+        }
+        
+        .related-posts h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        
+        .related-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .blog-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background-color: var(--light);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content-card {
+            padding: 1.5rem;
+        }
+        
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        
+        .blog-meta span {
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .blog-meta i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .blog-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .read-more i {
+            margin-left: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Comments Section */
+        .comments-section {
+            margin: 4rem 0;
+        }
+        
+        .comments-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        
+        .comment {
+            display: flex;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comment-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .comment-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .comment-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comment-meta {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .comment-meta i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .comment-text {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .comment-reply {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .comment-reply i {
+            margin-left: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .comment-reply:hover i {
+            transform: translateX(3px);
+        }
+        
+        .comment-form {
+            margin-top: 3rem;
+        }
+        
+        .comment-form h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar-widget {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .sidebar-widget h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .categories-list {
+            list-style: none;
+        }
+        
+        .categories-list li {
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .categories-list a {
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .categories-list a:hover {
+            color: var(--primary);
+        }
+        
+        .categories-list span {
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .popular-posts {
+            list-style: none;
+        }
+        
+        .popular-post {
+            display: flex;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .popular-post-img {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .popular-post-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .popular-post-content h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .popular-post-date {
+            font-size: 0.8rem;
+            color: var(--gray-dark);
+        }
+        
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .tag:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--light);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .newsletter-btn {
+            padding: 0 1.5rem;
+            background-color: var(--dark);
+            color: var(--light);
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .newsletter-btn:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--light);
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 0.8rem;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animation Classes */
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .blog-post-container {
+                flex-direction: column;
+            }
+            
+            .blog-post-sidebar {
+                margin-top: 3rem;
+            }
+            
+            .author-bio {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .author-bio-avatar {
+                margin-right: 0;
+                margin-bottom: 1.5rem;
+            }
+            
+            .author-social {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--light);
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .dropdown {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                margin-top: 0.5rem;
+                display: none;
+            }
+            
+            nav ul li:hover .dropdown {
+                display: block;
+            }
+            
+            .blog-post-hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .blog-post-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .blog-post-meta span {
+                margin: 0.3rem 0;
+            }
+            
+            .post-navigation {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .nav-previous, .nav-next {
+                max-width: 100%;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 1rem;
+            }
+            
+            .newsletter-btn {
+                border-radius: 50px;
+                padding: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .blog-post-hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .blog-post-main {
+                padding: 2rem;
+            }
+            
+            .related-posts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comment {
+                flex-direction: column;
+            }
+            
+            .comment-avatar {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .post-share {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .post-share span {
+                margin-bottom: 1rem;
+            }
+            
+            .post-tags {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .post-tags span {
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-pen-fancy"></i>
+                Bomi.diy
+            </a>
+            
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li>
+                        <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="pens-pencils.html">Pens & Pencils</a></li>
+                            <li><a href="notebooks.html">Notebooks</a></li>
+                            <li><a href="art-supplies.html">Art Supplies</a></li>
+                            <li><a href="office-supplies.html">Office Supplies</a></li>
+                            <li><a href="school-items.html">School Items</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="best-sellers.html">Best Sellers</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="deals.html">Deals</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-container">
+                    <a href="search.html" class="header-action-btn" id="search-btn">
+                        <i class="fas fa-search"></i>
+                    </a>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search for products...">
+                    </div>
+                </div>
+                
+                <a href="profile.html" class="header-action-btn" id="profile-btn">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <a href="wishlist.html" class="header-action-btn" id="wishlist-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-count">5</span>
+                </a>
+                
+                <a href="cart.html" class="header-action-btn" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Blog Post Hero Section -->
+    <section class="blog-post-hero">
+        <div class="container">
+            <div class="blog-post-hero-content">
+                <h1>The Art of Hand Lettering: A Beginner's Guide</h1>
+                <div class="blog-post-meta">
+                    <span><i class="far fa-calendar"></i> June 15, 2023</span>
+                    <span><i class="far fa-clock"></i> 8 min read</span>
+                    <span><i class="far fa-folder"></i> Calligraphy</span>
+                    <span><i class="far fa-comments"></i> 24 Comments</span>
+                </div>
+                <div class="blog-post-author">
+                    <div class="author-avatar">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Author">
+                    </div>
+                    <div class="author-info">
+                        <h4>Sarah Johnson</h4>
+                        <p>Calligraphy Expert</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Post Content -->
+    <section class="blog-post-content">
+        <div class="container">
+            <div class="blog-post-container">
+                <div class="blog-post-main">
+                    <div class="blog-post-text">
+                        <p>Hand lettering is more than just beautiful writing—it's an art form that allows you to express creativity and personality through the written word. Whether you're looking to create stunning invitations, personalized gifts, or simply enjoy a relaxing hobby, hand lettering offers endless possibilities.</p>
+                        
+                        <h2>What is Hand Lettering?</h2>
+                        <p>Unlike traditional handwriting or calligraphy, hand lettering is essentially drawing letters. It involves creating artistic, stylized letterforms that work together to form cohesive and visually appealing compositions. Each letter is carefully constructed, often with unique flourishes and decorative elements.</p>
+                        
+                        <div class="blog-post-image">
+                            <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hand Lettering Examples">
+                            <div class="image-caption">Different styles of hand lettering showcasing various techniques</div>
+                        </div>
+                        
+                        <h2>Essential Tools for Beginners</h2>
+                        <p>You don't need expensive equipment to start hand lettering. Here are the basic tools that will help you begin your journey:</p>
+                        
+                        <h3>1. Writing Instruments</h3>
+                        <ul>
+                            <li><strong>Brush pens:</strong> These are perfect for beginners as they combine flexibility with control. Try the Bomi.diy Beginner Brush Pen Set for a great starting point.</li>
+                            <li><strong>Fineliners:</strong> Ideal for precise lettering and adding details.</li>
+                            <li><strong>Pencils:</strong> Essential for sketching out your designs before inking.</li>
+                        </ul>
+                        
+                        <h3>2. Paper</h3>
+                        <p>Smooth, high-quality paper prevents ink from bleeding and allows your pens to glide effortlessly. Look for marker paper or smooth finish sketchbooks.</p>
+                        
+                        <h3>3. Ruler and Eraser</h3>
+                        <p>These basic tools help you create guidelines and keep your lettering straight and properly spaced.</p>
+                        
+                        <div class="blog-post-image">
+                            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hand Lettering Tools">
+                            <div class="image-caption">Essential hand lettering tools for beginners</div>
+                        </div>
+                        
+                        <h2>Basic Techniques to Master</h2>
+                        
+                        <h3>1. Upstrokes and Downstrokes</h3>
+                        <p>The foundation of brush lettering is varying pressure to create thick downstrokes and thin upstrokes. Practice applying pressure as you draw downward and releasing pressure as you move upward.</p>
+                        
+                        <h3>2. Consistent Letter Forms</h3>
+                        <p>Focus on maintaining consistent size, slant, and style throughout your letters. Use guidelines to keep everything uniform.</p>
+                        
+                        <h3>3. Spacing</h3>
+                        <p>Proper spacing between letters and words is crucial for readability and aesthetic appeal. Remember that spacing is often more about visual balance than mathematical precision.</p>
+                        
+                        <blockquote>
+                            "Hand lettering is not about perfection; it's about expression. Embrace the imperfections—they add character to your work."
+                        </blockquote>
+                        
+                        <h2>Practice Exercises</h2>
+                        <p>Regular practice is key to improving your hand lettering skills. Here are some exercises to try:</p>
+                        
+                        <ol>
+                            <li><strong>Basic strokes:</strong> Practice upstrokes, downstrokes, ovals, and compound curves repeatedly.</li>
+                            <li><strong>Alphabet drills:</strong> Write out the entire alphabet multiple times, focusing on consistency.</li>
+                            <li><strong>Word compositions:</strong> Practice lettering simple words, experimenting with different styles and layouts.</li>
+                            <li><strong>Quote practice:</strong> Find inspiring quotes and practice lettering them in various styles.</li>
+                        </ol>
+                        
+                        <div class="blog-post-image">
+                            <img src="https://images.unsplash.com/photo-1588336443962-49c88b5d2146?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hand Lettering Practice">
+                            <div class="image-caption">Practice sheets showing different lettering exercises</div>
+                        </div>
+                        
+                        <h2>Common Mistakes to Avoid</h2>
+                        
+                        <p>As a beginner, it's normal to make mistakes. Here are some common pitfalls to watch out for:</p>
+                        
+                        <ul>
+                            <li><strong>Pressing too hard:</strong> This can damage your brush tips and create uneven strokes.</li>
+                            <li><strong>Moving too fast:</strong> Hand lettering requires patience and deliberate movements.</li>
+                            <li><strong>Comparing yourself to others:</strong> Everyone progresses at their own pace. Focus on your own journey.</li>
+                            <li><strong>Neglecting fundamentals:</strong> Don't skip basic stroke practice—it's essential for building muscle memory.</li>
+                        </ul>
+                        
+                        <h2>Taking Your Lettering to the Next Level</h2>
+                        
+                        <p>Once you've mastered the basics, consider exploring these advanced techniques:</p>
+                        
+                        <ul>
+                            <li><strong>Flourishes:</strong> Decorative extensions that add elegance to your lettering.</li>
+                            <li><strong>Bounce lettering:</strong> Creating rhythm by varying the baseline of your letters.</li>
+                            <li><strong>Color blending:</strong> Using multiple colors within a single letter or word.</li>
+                            <li><strong>Digital lettering:</strong> Translating your skills to digital platforms using tablets and styluses.</li>
+                        </ul>
+                        
+                        <p>Remember, the journey of hand lettering is ongoing. Even experienced lettering artists continue to learn and develop their skills. The most important thing is to enjoy the process and allow your unique style to emerge naturally.</p>
+                        
+                        <div class="post-tags">
+                            <span>Tags:</span>
+                            <a href="#">Calligraphy</a>
+                            <a href="#">Hand Lettering</a>
+                            <a href="#">Tutorial</a>
+                            <a href="#">Beginner Guide</a>
+                            <a href="#">Art</a>
+                        </div>
+                        
+                        <div class="post-share">
+                            <span>Share this post:</span>
+                            <div class="share-buttons">
+                                <a href="#" class="share-button facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="share-button twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="share-button pinterest"><i class="fab fa-pinterest-p"></i></a>
+                                <a href="#" class="share-button linkedin"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="author-bio">
+                        <div class="author-bio-avatar">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Author">
+                        </div>
+                        <div class="author-bio-content">
+                            <h3>About Sarah Johnson</h3>
+                            <p>Sarah is a professional calligrapher and hand lettering artist with over 10 years of experience. She specializes in modern calligraphy and teaches workshops for beginners looking to explore the art of beautiful writing.</p>
+                            <div class="author-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-navigation">
+                        <div class="nav-previous">
+                            <div class="nav-arrow"><i class="fas fa-arrow-left"></i></div>
+                            <div class="nav-content">
+                                <h4>Previous Post</h4>
+                                <span>Top 5 Journaling Techniques for Productivity</span>
+                            </div>
+                        </div>
+                        
+                        <div class="nav-next">
+                            <div class="nav-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="nav-content">
+                                <h4>Next Post</h4>
+                                <span>Choosing the Right Paper for Your Art Project</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="related-posts">
+                        <h3>You Might Also Like</h3>
+                        <div class="related-posts-grid">
+                            <article class="blog-card">
+                                <div class="blog-image">
+                                    <img src="https://images.unsplash.com/photo-1530016555861-3d1f3f5ca94b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog Post">
+                                </div>
+                                <div class="blog-content-card">
+                                    <div class="blog-meta">
+                                        <span><i class="far fa-calendar"></i> June 8, 2023</span>
+                                    </div>
+                                    <h3 class="blog-title">Top 5 Journaling Techniques for Productivity</h3>
+                                    <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+                            
+                            <article class="blog-card">
+                                <div class="blog-image">
+                                    <img src="https://images.unsplash.com/photo-1544716278-e6f0b254d434?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog Post">
+                                </div>
+                                <div class="blog-content-card">
+                                    <div class="blog-meta">
+                                        <span><i class="far fa-calendar"></i> June 1, 2023</span>
+                                    </div>
+                                    <h3 class="blog-title">Choosing the Right Paper for Your Art Project</h3>
+                                    <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+                            
+                            <article class="blog-card">
+                                <div class="blog-image">
+                                    <img src="https://images.unsplash.com/photo-1599403499671-10fcabdf35a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog Post">
+                                </div>
+                                <div class="blog-content-card">
+                                    <div class="blog-meta">
+                                        <span><i class="far fa-calendar"></i> May 18, 2023</span>
+                                    </div>
+                                    <h3 class="blog-title">Bullet Journaling 101: How to Get Started</h3>
+                                    <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    
+                    <div class="comments-section">
+                        <h3>Comments (24)</h3>
+                        
+                        <div class="comment">
+                            <div class="comment-avatar">
+                                <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Commenter">
+                            </div>
+                            <div class="comment-content">
+                                <h4>Michael Thompson</h4>
+                                <div class="comment-meta"><i class="far fa-clock"></i> June 16, 2023 at 3:24 PM</div>
+                                <p class="comment-text">This guide is exactly what I needed! I've been wanting to try hand lettering for months but didn't know where to start. The tool recommendations are especially helpful.</p>
+                                <a href="#" class="comment-reply">Reply <i class="fas fa-reply"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="comment">
+                            <div class="comment-avatar">
+                                <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Commenter">
+                            </div>
+                            <div class="comment-content">
+                                <h4>Jessica Lee</h4>
+                                <div class="comment-meta"><i class="far fa-clock"></i> June 17, 2023 at 10:15 AM</div>
+                                <p class="comment-text">I appreciate the emphasis on practice. I've been doing the basic stroke exercises for two weeks now and already see improvement. Can't wait to try the alphabet drills next!</p>
+                                <a href="#" class="comment-reply">Reply <i class="fas fa-reply"></i></a>
+                                
+                                <!-- Reply comment -->
+                                <div class="comment" style="margin-left: 50px; margin-top: 1.5rem;">
+                                    <div class="comment-avatar">
+                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Commenter">
+                                    </div>
+                                    <div class="comment-content">
+                                        <h4>Sarah Johnson (Author)</h4>
+                                        <div class="comment-meta"><i class="far fa-clock"></i> June 17, 2023 at 2:30 PM</div>
+                                        <p class="comment-text">That's wonderful to hear, Jessica! Consistency is key with hand lettering. Keep up the great work!</p>
+                                        <a href="#" class="comment-reply">Reply <i class="fas fa-reply"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comment">
+                            <div class="comment-avatar">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Commenter">
+                            </div>
+                            <div class="comment-content">
+                                <h4>David Chen</h4>
+                                <div class="comment-meta"><i class="far fa-clock"></i> June 18, 2023 at 5:42 PM</div>
+                                <p class="comment-text">I've been struggling with consistent spacing between letters. Do you have any specific exercises or tips for improving this aspect?</p>
+                                <a href="#" class="comment-reply">Reply <i class="fas fa-reply"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="comment-form">
+                            <h4>Leave a Comment</h4>
+                            <form>
+                                <div class="form-group">
+                                    <label for="comment">Your Comment</label>
+                                    <textarea class="form-control" id="comment" rows="5" placeholder="Share your thoughts..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">Name</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Your name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Your email address">
+                                </div>
+                                <div class="form-group">
+                                    <label for="website">Website (Optional)</label>
+                                    <input type="text" class="form-control" id="website" placeholder="Your website">
+                                </div>
+                                <button type="submit" class="submit-btn">Post Comment</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-post-sidebar">
+                    <div class="sidebar-widget">
+                        <h3>Search</h3>
+                        <div class="search-box">
+                            <input type="text" placeholder="Search blog...">
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Categories</h3>
+                        <ul class="categories-list">
+                            <li><a href="#">Calligraphy <span>12</span></a></li>
+                            <li><a href="#">Journaling <span>8</span></a></li>
+                            <li><a href="#">Art Techniques <span>15</span></a></li>
+                            <li><a href="#">Product Reviews <span>7</span></a></li>
+                            <li><a href="#">Organization <span>9</span></a></li>
+                            <li><a href="#">Tutorials <span>11</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Popular Posts</h3>
+                        <ul class="popular-posts">
+                            <li class="popular-post">
+                                <div class="popular-post-img">
+                                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Popular Post">
+                                </div>
+                                <div class="popular-post-content">
+                                    <h4>The Art of Hand Lettering: A Beginner's Guide</h4>
+                                    <div class="popular-post-date">June 15, 2023</div>
+                                </div>
+                            </li>
+                            <li class="popular-post">
+                                <div class="popular-post-img">
+                                    <img src="https://images.unsplash.com/photo-1530016555861-3d1f3f5ca94b?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Popular Post">
+                                </div>
+                                <div class="popular-post-content">
+                                    <h4>Top 5 Journaling Techniques for Productivity</h4>
+                                    <div class="popular-post-date">June 8, 2023</div>
+                                </div>
+                            </li>
+                            <li class="popular-post">
+                                <div class="popular-post-img">
+                                    <img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Popular Post">
+                                </div>
+                                <div class="popular-post-content">
+                                    <h4>Desk Organization Ideas for Maximum Productivity</h4>
+                                    <div class="popular-post-date">May 25, 2023</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Tags</h3>
+                        <div class="tags-cloud">
+                            <a href="#" class="tag">Calligraphy</a>
+                            <a href="#" class="tag">Journaling</a>
+                            <a href="#" class="tag">Watercolor</a>
+                            <a href="#" class="tag">Tutorial</a>
+                            <a href="#" class="tag">Organization</a>
+                            <a href="#" class="tag">Art</a>
+                            <a href="#" class="tag">Writing</a>
+                            <a href="#" class="tag">Creative</a>
+                            <a href="#" class="tag">DIY</a>
+                            <a href="#" class="tag">Stationery</a>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Subscribe</h3>
+                        <p>Stay updated with our latest blog posts and creative inspiration.</p>
+                        <div class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Your email address">
+                            <button type="submit" class="newsletter-btn">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Stay updated with our latest products, exclusive offers, and creative inspiration.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Your email address">
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Bomi.diy</h3>
+                    <p>Premium stationery for creative minds. We offer the finest writing instruments, journals, and art supplies.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/bomi.diy" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/bomi.diy" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://pinterest.com/bomi.diy" class="social-link"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://twitter.com/bomi.diy" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="store-locator.html">Store Locator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="shipping-returns.html">Shipping & Returns</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="security.html">Secure Shopping</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>bomi.diy@gmail.com</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 9137687344</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Stationery Street, Creative City</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bomi.diy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const nav = document.querySelector('nav');
+            
+            mobileToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+                mobileToggle.querySelector('i').classList.toggle('fa-bars');
+                mobileToggle.querySelector('i').classList.toggle('fa-times');
+            });
+            
+            // Newsletter form submission
+            const newsletterForms = document.querySelectorAll('.newsletter-form');
+            
+            newsletterForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('.newsletter-input');
+                    
+                    if (emailInput.value) {
+                        const submitBtn = this.querySelector('.newsletter-btn');
+                        submitBtn.innerHTML = 'Subscribed <i class="fas fa-check"></i>';
+                        submitBtn.style.backgroundColor = 'var(--success)';
+                        
+                        setTimeout(() => {
+                            alert('Thank you for subscribing!');
+                            this.reset();
+                            submitBtn.innerHTML = 'Subscribe';
+                            submitBtn.style.backgroundColor = 'var(--dark)';
+                        }, 1000);
+                    }
+                });
+            });
+            
+            // Comment form submission
+            const commentForm = document.querySelector('.comment-form form');
+            
+            if (commentForm) {
+                commentForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your comment! It will be reviewed before posting.');
+                    this.reset();
+                });
+            }
+            
+            // Add animations to elements on scroll
+            const animatedElements = document.querySelectorAll('.blog-post-text h2, .blog-post-text h3, .blog-post-image, .author-bio, .post-navigation, .related-posts, .comments-section');
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = 1;
+                        element.classList.add('animate-fadeIn');
+                    }
+                });
+            }
+            
+            // Set initial opacity to 0 for animated elements
+            animatedElements.forEach(element => {
+                element.style.opacity = 0;
+            });
+            
+            // Initial check
+            checkScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', checkScroll);
+        });
+    </script>
+</body>
+</html>

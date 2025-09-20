@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Request Form | Bomi.diy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reuse existing styles from main CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #bee058;
+            --secondary: #e8f5e9;
+            --accent: #bee058;
+            --dark: #000000;
+            --light: #ffffff;
+            --gray: #f5f5f5;
+            --gray-dark: #616161;
+            --success: #2a9d8f;
+            --warning: #FFA000;
+            --danger: #D32F2F;
+            --border-radius: 12px;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button, .btn {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .bg-alt {
+            background-color: var(--secondary);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header Styles - Reused from main site */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            position: relative;
+            margin: 0 1rem;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-action-btn {
+            margin-left: 1rem;
+            font-size: 1.2rem;
+            position: relative;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .header-action-btn:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--light);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        /* Navigation Enhancement */
+        nav ul li a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Hero Section for Return Form */
+        .returns-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--light);
+            padding: 8rem 0 5rem;
+            text-align: center;
+        }
+        
+        .returns-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+        
+        .returns-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Form Section */
+        .form-section {
+            padding: 5rem 0;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 3rem;
+        }
+        
+        .form-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .form-progress::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: var(--gray);
+            z-index: 1;
+        }
+        
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .progress-step.active {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .progress-step.completed {
+            background-color: var(--success);
+            color: var(--light);
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.8rem;
+            color: var(--gray-dark);
+        }
+        
+        .progress-step.active .step-label,
+        .progress-step.completed .step-label {
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(190, 224, 88, 0.2);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .form-check-input {
+            margin-right: 0.8rem;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .form-check-label {
+            font-size: 0.9rem;
+        }
+        
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--gray-dark);
+            margin-top: 0.3rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-col {
+            flex: 1;
+        }
+        
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .product-item:hover {
+            border-color: var(--primary);
+            background-color: rgba(190, 224, 88, 0.05);
+        }
+        
+        .product-item.selected {
+            border-color: var(--primary);
+            background-color: rgba(190, 224, 88, 0.1);
+        }
+        
+        .product-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .product-details {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        
+        .product-check {
+            margin-left: 1rem;
+        }
+        
+        .reason-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .reason-option {
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .reason-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .reason-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(190, 224, 88, 0.1);
+        }
+        
+        .reason-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .reason-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .reason-desc {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--light);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .btn-disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* Success Section */
+        .success-section {
+            text-align: center;
+            padding: 5rem 0;
+            display: none;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--light);
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 0.8rem;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-5px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(5px);
+            }
+        }
+        
+        .animate-shake {
+            animation: shake 0.5s;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .returns-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--light);
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .returns-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .returns-hero p {
+                font-size: 1rem;
+            }
+            
+            .form-container {
+                padding: 2rem;
+            }
+            
+            .reason-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .returns-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-progress {
+                display: none;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 30px;
+            font-weight: 700;
+        }
+        
+        .logo img {
+            height: 70px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            color: #bee058;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <img src="https://i.postimg.cc/L8CdjTyd/diy-removebg-preview.png" alt="Bomi.diy Logo">
+                <span class="logo-text">Bomi.diy</span>
+            </a>
+            
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="best-sellers.html">Best Sellers</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="deals.html">Deals</a></li>
+                    <li><a href="blog.html">Blogs</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="search.html" class="header-action-btn" id="search-btn">
+                    <i class="fas fa-search"></i>
+                </a>
+                
+                <a href="profile.html" class="header-action-btn" id="profile-btn">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <a href="wishlist.html" class="header-action-btn" id="wishlist-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-count">5</span>
+                </a>
+                
+                <a href="cart.html" class="header-action-btn" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="returns-hero">
+        <div class="container">
+            <h1>Return Request Form</h1>
+            <p>We're sorry your experience wasn't perfect. Let us make it right with our hassle-free return process.</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-progress">
+                    <div class="progress-step completed" id="step-1">
+                        <span>1</span>
+                        <div class="step-label">Order Info</div>
+                    </div>
+                    <div class="progress-step active" id="step-2">
+                        <span>2</span>
+                        <div class="step-label">Products</div>
+                    </div>
+                    <div class="progress-step" id="step-3">
+                        <span>3</span>
+                        <div class="step-label">Reason</div>
+                    </div>
+                    <div class="progress-step" id="step-4">
+                        <span>4</span>
+                        <div class="step-label">Review</div>
+                    </div>
+                </div>
+                
+                <form id="return-form">
+                    <!-- Step 1: Order Information -->
+                    <div class="form-step active" id="step-1-form">
+                        <h2>Order Information</h2>
+                        <p class="form-hint">Please provide your order details so we can locate your purchase.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="order-number" class="form-label">Order Number *</label>
+                                    <input type="text" id="order-number" class="form-input" required placeholder="e.g., BOMI123456">
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="order-date" class="form-label">Order Date *</label>
+                                    <input type="date" id="order-date" class="form-input" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" class="form-input" required placeholder="The email used for your order">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" disabled>Previous</button>
+                            <button type="button" class="btn btn-primary" id="step-1-next">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Product Selection -->
+                    <div class="form-step" id="step-2-form">
+                        <h2>Select Products to Return</h2>
+                        <p class="form-hint">Select the product(s) you would like to return. You can select multiple items.</p>
+                        
+                        <div class="product-list">
+                            <div class="product-item" data-product-id="1">
+                                <div class="product-image">
+                                    <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Premium Fountain Pen">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">Premium Fountain Pen</div>
+                                    <div class="product-details">Order #BOMI123456 • Qty: 1 • ₹3,499</div>
+                                </div>
+                                <div class="product-check">
+                                    <input type="checkbox" class="form-check-input" name="return-products" value="1">
+                                </div>
+                            </div>
+                            
+                            <div class="product-item" data-product-id="2">
+                                <div class="product-image">
+                                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Leather Journal">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">Leather Journal</div>
+                                    <div class="product-details">Order #BOMI123456 • Qty: 1 • ₹2,599</div>
+                                </div>
+                                <div class="product-check">
+                                    <input type="checkbox" class="form-check-input" name="return-products" value="2">
+                                </div>
+                            </div>
+                            
+                            <div class="product-item" data-product-id="3">
+                                <div class="product-image">
+                                    <img src="https://images.unsplash.com/photo-1622401295730-baae5fafff2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Watercolor Set">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">Watercolor Set</div>
+                                    <div class="product-details">Order #BOMI123456 • Qty: 1 • ₹3,199</div>
+                                </div>
+                                <div class="product-check">
+                                    <input type="checkbox" class="form-check-input" name="return-products" value="3">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="step-2-prev">Previous</button>
+                            <button type="button" class="btn btn-primary" id="step-2-next">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Return Reason -->
+                    <div class="form-step" id="step-3-form">
+                        <h2>Reason for Return</h2>
+                        <p class="form-hint">Please tell us why you're returning these items.</p>
+                        
+                        <div class="reason-options">
+                            <div class="reason-option" data-reason="defective">
+                                <div class="reason-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div class="reason-title">Defective/Damaged</div>
+                                <div class="reason-desc">Item arrived damaged or not working properly</div>
+                            </div>
+                            
+                            <div class="reason-option" data-reason="wrong-item">
+                                <div class="reason-icon">
+                                    <i class="fas fa-box-open"></i>
+                                </div>
+                                <div class="reason-title">Wrong Item</div>
+                                <div class="reason-desc">Received different product than ordered</div>
+                            </div>
+                            
+                            <div class="reason-option" data-reason="not-as-described">
+                                <div class="reason-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="reason-title">Not as Described</div>
+                                <div class="reason-desc">Product doesn't match the description</div>
+                            </div>
+                            
+                            <div class="reason-option" data-reason="no-longer-needed">
+                                <div class="reason-icon">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="reason-title">No Longer Needed</div>
+                                <div class="reason-desc">Changed my mind or don't need it anymore</div>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" id="return-reason" name="return-reason" required>
+                        
+                        <div class="form-group">
+                            <label for="return-details" class="form-label">Additional Details</label>
+                            <textarea id="return-details" class="form-textarea" placeholder="Please provide any additional information about your return..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Preferred Resolution</label>
+                            <div class="form-check">
+                                <input type="radio" id="resolution-refund" name="resolution" value="refund" class="form-check-input" checked>
+                                <label for="resolution-refund" class="form-check-label">Refund to original payment method</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="resolution-exchange" name="resolution" value="exchange" class="form-check-input">
+                                <label for="resolution-exchange" class="form-check-label">Exchange for a different item</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="resolution-store-credit" name="resolution" value="store-credit" class="form-check-input">
+                                <label for="resolution-store-credit" class="form-check-label">Store credit</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="step-3-prev">Previous</button>
+                            <button type="button" class="btn btn-primary" id="step-3-next">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Review & Submit -->
+                    <div class="form-step" id="step-4-form">
+                        <h2>Review Your Return Request</h2>
+                        <p class="form-hint">Please review your information before submitting your return request.</p>
+                        
+                        <div class="review-section">
+                            <h3>Order Information</h3>
+                            <div class="review-details">
+                                <p><strong>Order Number:</strong> <span id="review-order-number"></span></p>
+                                <p><strong>Order Date:</strong> <span id="review-order-date"></span></p>
+                                <p><strong>Email:</strong> <span id="review-email"></span></p>
+                            </div>
+                            
+                            <h3>Products to Return</h3>
+                            <div id="review-products">
+                                <!-- Products will be added here dynamically -->
+                            </div>
+                            
+                            <h3>Return Details</h3>
+                            <div class="review-details">
+                                <p><strong>Reason:</strong> <span id="review-reason"></span></p>
+                                <p><strong>Additional Details:</strong> <span id="review-details"></span></p>
+                                <p><strong>Preferred Resolution:</strong> <span id="review-resolution"></span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-check">
+                            <input type="checkbox" id="return-policy-agree" class="form-check-input" required>
+                            <label for="return-policy-agree" class="form-check-label">I have read and agree to the <a href="returns.html" target="_blank">return policy</a></label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="step-4-prev">Previous</button>
+                            <button type="submit" class="btn btn-primary" id="submit-return">Submit Return Request</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- Success Message (initially hidden) -->
+                <div class="success-section" id="success-message">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Return Request Submitted!</h2>
+                    <p>Your return request has been successfully submitted. We've sent a confirmation email with further instructions.</p>
+                    <p><strong>Return ID: #RET-<span id="return-id"></span></strong></p>
+                    <div class="next-steps">
+                        <h3>What happens next?</h3>
+                        <ol>
+                            <li>You'll receive a confirmation email within 15 minutes</li>
+                            <li>We'll review your request within 24 hours</li>
+                            <li>You'll receive a prepaid shipping label if approved</li>
+                            <li>Package your items and ship them back to us</li>
+                            <li>Receive your refund or exchange once we process your return</li>
+                        </ol>
+                    </div>
+                    <div class="cta-buttons" style="margin-top: 2rem;">
+                        <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                        <a href="profile.html" class="btn btn-outline">View Return Status</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Bomi.diy</h3>
+                    <p>Premium stationery and craft supplies for creative minds. We offer the finest quality products to inspire your creativity.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="pens-pencils.html">Pens & Pencils</a></li>
+                        <li><a href="notebooks.html">Notebooks & Journals</a></li>
+                        <li><a href="art-supplies.html">Art Supplies</a></li>
+                        <li><a href="office-supplies.html">Office Supplies</a></li>
+                        <li><a href="school-items.html">School Items</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="stores.html">Our Stores</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="shipping.html">Shipping Policy</a></li>
+                        <li><a href="returns.html" class="active">Return Policy</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Stationery Street, Creative District, Mumbai, India</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@bomidiy.com</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Sat: 10AM - 7PM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bomi.diy. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form navigation variables
+            const formSteps = document.querySelectorAll('.form-step');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            let currentStep = 1;
+            
+            // Step navigation buttons
+            const step1Next = document.getElementById('step-1-next');
+            const step2Prev = document.getElementById('step-2-prev');
+            const step2Next = document.getElementById('step-2-next');
+            const step3Prev = document.getElementById('step-3-prev');
+            const step3Next = document.getElementById('step-3-next');
+            const step4Prev = document.getElementById('step-4-prev');
+            const submitButton = document.getElementById('submit-return');
+            
+            // Form elements
+            const orderNumber = document.getElementById('order-number');
+            const orderDate = document.getElementById('order-date');
+            const email = document.getElementById('email');
+            const returnReason = document.getElementById('return-reason');
+            const returnDetails = document.getElementById('return-details');
+            const resolutionOptions = document.querySelectorAll('input[name="resolution"]');
+            
+            // Review elements
+            const reviewOrderNumber = document.getElementById('review-order-number');
+            const reviewOrderDate = document.getElementById('review-order-date');
+            const reviewEmail = document.getElementById('review-email');
+            const reviewProducts = document.getElementById('review-products');
+            const reviewReason = document.getElementById('review-reason');
+            const reviewDetails = document.getElementById('review-details');
+            const reviewResolution = document.getElementById('review-resolution');
+            
+            // Success message
+            const successSection = document.getElementById('success-message');
+            const returnId = document.getElementById('return-id');
+            
+            // Product selection
+            const productItems = document.querySelectorAll('.product-item');
+            productItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Don't toggle if the click was on the checkbox itself
+                    if (e.target.type !== 'checkbox') {
+                        const checkbox = this.querySelector('input[type="checkbox"]');
+                        checkbox.checked = !checkbox.checked;
+                        this.classList.toggle('selected', checkbox.checked);
+                    }
+                });
+                
+                // Also handle direct checkbox clicks
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                checkbox.addEventListener('change', function() {
+                    item.classList.toggle('selected', this.checked);
+                });
+            });
+            
+            // Reason selection
+            const reasonOptions = document.querySelectorAll('.reason-option');
+            reasonOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    reasonOptions.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    returnReason.value = this.getAttribute('data-reason');
+                });
+            });
+            
+            // Step navigation functions
+            function goToStep(step) {
+                // Hide all steps
+                formSteps.forEach(formStep => {
+                    formStep.classList.remove('active');
+                });
+                
+                // Show current step
+                document.getElementById(`step-${step}-form`).classList.add('active');
+                
+                // Update progress indicators
+                progressSteps.forEach((progressStep, index) => {
+                    if (index + 1 < step) {
+                        progressStep.classList.remove('active');
+                        progressStep.classList.add('completed');
+                    } else if (index + 1 === step) {
+                        progressStep.classList.add('active');
+                        progressStep.classList.remove('completed');
+                    } else {
+                        progressStep.classList.remove('active', 'completed');
+                    }
+                });
+                
+                currentStep = step;
+            }
+            
+            // Step 1 validation and navigation
+            step1Next.addEventListener('click', function() {
+                // Simple validation
+                if (!orderNumber.value.trim()) {
+                    orderNumber.classList.add('animate-shake');
+                    setTimeout(() => orderNumber.classList.remove('animate-shake'), 500);
+                    orderNumber.focus();
+                    return;
+                }
+                
+                if (!orderDate.value) {
+                    orderDate.classList.add('animate-shake');
+                    setTimeout(() => orderDate.classList.remove('animate-shake'), 500);
+                    orderDate.focus();
+                    return;
+                }
+                
+                if (!email.value.trim() || !email.value.includes('@')) {
+                    email.classList.add('animate-shake');
+                    setTimeout(() => email.classList.remove('animate-shake'), 500);
+                    email.focus();
+                    return;
+                }
+                
+                goToStep(2);
+            });
+            
+            // Step 2 navigation
+            step2Prev.addEventListener('click', function() {
+                goToStep(1);
+            });
+            
+            step2Next.addEventListener('click', function() {
+                // Check if at least one product is selected
+                const selectedProducts = document.querySelectorAll('input[name="return-products"]:checked');
+                if (selectedProducts.length === 0) {
+                    alert('Please select at least one product to return.');
+                    return;
+                }
+                
+                goToStep(3);
+            });
+            
+            // Step 3 navigation
+            step3Prev.addEventListener('click', function() {
+                goToStep(2);
+            });
+            
+            step3Next.addEventListener('click', function() {
+                // Check if a reason is selected
+                if (!returnReason.value) {
+                    alert('Please select a reason for your return.');
+                    return;
+                }
+                
+                // Update review section
+                updateReviewSection();
+                
+                goToStep(4);
+            });
+            
+            // Step 4 navigation
+            step4Prev.addEventListener('click', function() {
+                goToStep(3);
+            });
+            
+            // Form submission
+            submitButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Check policy agreement
+                const policyAgree = document.getElementById('return-policy-agree');
+                if (!policyAgree.checked) {
+                    alert('Please agree to the return policy to continue.');
+                    policyAgree.focus();
+                    return;
+                }
+                
+                // In a real application, you would submit the form data to a server here
+                // For this example, we'll just show the success message
+                
+                // Generate random return ID
+                const randomId = Math.floor(100000 + Math.random() * 900000);
+                returnId.textContent = randomId;
+                
+                // Hide form and show success message
+                document.getElementById('return-form').style.display = 'none';
+                successSection.style.display = 'block';
+            });
+            
+            // Update review section with form data
+            function updateReviewSection() {
+                reviewOrderNumber.textContent = orderNumber.value;
+                reviewOrderDate.textContent = new Date(orderDate.value).toLocaleDateString();
+                reviewEmail.textContent = email.value;
+                
+                // Update products
+                reviewProducts.innerHTML = '';
+                const selectedProducts = document.querySelectorAll('input[name="return-products"]:checked');
+                selectedProducts.forEach(product => {
+                    const productId = product.value;
+                    const productItem = document.querySelector(`.product-item[data-product-id="${productId}"]`);
+                    const productTitle = productItem.querySelector('.product-title').textContent;
+                    const productDetails = productItem.querySelector('.product-details').textContent;
+                    
+                    const productElement = document.createElement('div');
+                    productElement.classList.add('review-product');
+                    productElement.innerHTML = `<p><strong>${productTitle}</strong> - ${productDetails}</p>`;
+                    
+                    reviewProducts.appendChild(productElement);
+                });
+                
+                // Update reason
+                const reasonText = {
+                    'defective': 'Defective/Damaged',
+                    'wrong-item': 'Wrong Item',
+                    'not-as-described': 'Not as Described',
+                    'no-longer-needed': 'No Longer Needed'
+                };
+                reviewReason.textContent = reasonText[returnReason.value] || 'Not specified';
+                
+                // Update details
+                reviewDetails.textContent = returnDetails.value || 'None provided';
+                
+                // Update resolution
+                let resolutionText = '';
+                resolutionOptions.forEach(option => {
+                    if (option.checked) {
+                        resolutionText = option.nextElementSibling.textContent;
+                    }
+                });
+                reviewResolution.textContent = resolutionText;
+            }
+            
+            // Mobile menu toggle
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const nav = document.querySelector('nav');
+            
+            mobileToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

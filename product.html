@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Bomi.diy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="styles.css">
+
+    <style>
+        :root {
+            --primary: #bee058;
+            --secondary: #bee058;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --white: #ffffff;
+            --black: #000000;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .product-image {
+            transition: transform 0.3s ease;
+        }
+
+        .product-image:hover {
+            transform: scale(1.05);
+        }
+
+        .thumbnail {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        .thumbnail.active {
+            border-color: var(--primary);
+        }
+
+        .add-to-cart {
+            transition: all 0.3s ease;
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .back-button {
+            transition: all 0.3s ease;
+            background-color: var(--white);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .back-button:hover {
+            background-color: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        .related-product {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: var(--white);
+            border: 1px solid var(--light-gray);
+        }
+
+        .related-product:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quantity-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 1px solid var(--light-gray);
+            background-color: var(--light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--light-gray);
+        }
+
+        .quantity-input {
+            width: 4rem;
+            height: 2.5rem;
+            text-align: center;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+            border-left: none;
+            border-right: none;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .category-badge {
+            background-color: var(--light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+        }
+        :root {
+    --primary: #bee058;
+    --secondary: #bee058;
+    --accent: #e74c3c;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --gray: #6c757d;
+    --light-gray: #e9ecef;
+    --white: #ffffff;
+    --black: #000000;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --transition: all 0.3s ease;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--dark);
+    line-height: 1.6;
+    background-color: var(--light);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Navigation Styles */
+.navbar {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.cart-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--accent);
+    color: var(--white);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Mobile Menu */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dark);
+}
+
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--light-gray);
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+/* Product Section */
+.product-section {
+    padding: 3rem 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+}
+
+/* Image Gallery */
+.image-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.main-image {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    overflow: hidden;
+}
+
+.product-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.product-image:hover {
+    transform: scale(1.05);
+}
+
+.thumbnail-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.thumbnail {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.thumbnail:hover {
+    transform: scale(1.05);
+    border-color: var(--light-gray);
+}
+
+.thumbnail.active {
+    border-color: var(--primary);
+}
+
+/* Product Info */
+.product-info {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
+}
+
+.product-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.category-badge {
+    display: inline-block;
+    background-color: var(--light);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.stars {
+    color: #fbbf24;
+}
+
+.rating-count {
+    color: var(--gray);
+    font-size: 0.875rem;
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.tax-note {
+    color: var(--gray);
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Quantity Selector */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.quantity-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--light-gray);
+    background-color: var(--light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-btn:hover {
+    background-color: var(--light-gray);
+}
+
+.quantity-input {
+    width: 4rem;
+    height: 2.5rem;
+    text-align: center;
+    border-top: 1px solid var(--light-gray);
+    border-bottom: 1px solid var(--light-gray);
+    border-left: none;
+    border-right: none;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Description & Features */
+.description-section,
+.features-section {
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+}
+
+.description-text {
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+.features-list {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    color: var(--gray);
+}
+
+.features-list li {
+    margin-bottom: 0.5rem;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .action-buttons {
+        flex-direction: row;
+    }
+}
+
+.add-to-cart {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.add-to-cart:hover {
+    background-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.secondary-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.back-button,
+.buy-now {
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.back-button {
+    background-color: var(--white);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.back-button:hover {
+    background-color: var(--light-gray);
+    transform: translateY(-2px);
+}
+
+.buy-now {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+}
+
+.buy-now:hover {
+    background-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* Related Products */
+.related-products {
+    margin-top: 4rem;
+}
+
+.related-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .related-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .related-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.related-product {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.related-product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.related-image {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.related-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.related-info {
+    padding: 1rem;
+}
+
+.related-name {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.related-price {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.related-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--secondary);
+    transform: scale(1.1);
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #1a202c;
+    color: var(--white);
+    padding: 3rem 0 1.5rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.footer-logo {
+    margin-bottom: 1rem;
+}
+
+.footer-description {
+    color: #a0aec0;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-social a {
+    color: #a0aec0;
+    transition: var(--transition);
+}
+
+.footer-social a:hover {
+    color: var(--primary);
+}
+
+.footer-heading {
+    color: #a0aec0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #a0aec0;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.footer-contact {
+    list-style: none;
+}
+
+.footer-contact li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: #a0aec0;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2d3748;
+    padding-top: 1.5rem;
+    text-align: center;
+    color: #a0aec0;
+}
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+
+.mb-4 {
+    margin-bottom: 1rem;
+}
+
+.mb-6 {
+    margin-bottom: 1.5rem;
+}
+
+.mb-8 {
+    margin-bottom: 2rem;
+}
+
+/* Animation for cart icon */
+@keyframes ping {
+    75%, 100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.animate-ping {
+    animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .product-title {
+        font-size: 1.5rem;
+    }
+    
+    .price {
+        font-size: 1.5rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .secondary-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 640px) {
+    .thumbnail-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .main-image {
+        height: 300px;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Focus States for Accessibility */
+button:focus,
+input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    :root {
+        --primary: #000000;
+        --secondary: #333333;
+        --light: #ffffff;
+        --dark: #000000;
+        --light-gray: #f0f0f0;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <nav class="navbar">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold flex items-center">
+                        <img src="https://i.postimg.cc/L8CdjTyd/diy-removebg-preview.png" alt="Bomi.diy Logo" class="h-12 mr-2">
+                        <span class="logo-text" style="color: var(--primary);">Bomi.diy</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="hover:text-gray-600 transition" style="color: var(--dark);">Home</a>
+                    <a href="best-sellers.html" class="hover:text-gray-600 transition" style="color: var(--dark);">Best Sellers</a>
+                    <a href="new-arrivals.html" class="hover:text-gray-600 transition" style="color: var(--dark);">New Arrivals</a>
+                    <a href="deals.html" class="hover:text-gray-600 transition" style="color: var(--dark);">Deals</a>
+                    <a href="blog.html" class="hover:text-gray-600 transition" style="color: var(--dark);">Blogs</a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button class="focus:outline-none" id="mobile-menu-button" style="color: var(--dark);">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="ml-4 relative">
+                    <a href="cart.html" class="hover:text-gray-600 transition" style="color: var(--dark);">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gray-500 text-white text-xs font-bold rounded-full h-6 w-6 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:hidden hidden pt-4" id="mobile-menu">
+                <a href="index.html" class="block py-2 hover:text-gray-600 transition" style="color: var(--dark);">Home</a>
+                <a href="best-sellers.html" class="block py-2 hover:text-gray-600 transition" style="color: var(--dark);">Best Sellers</a>
+                <a href="new-arrivals.html" class="block py-2 hover:text-gray-600 transition" style="color: var(--dark);">New Arrivals</a>
+                <a href="deals.html" class="block py-2 hover:text-gray-600 transition" style="color: var(--dark);">Deals</a>
+                <a href="blog.html" class="block py-2 hover:text-gray-600 transition" style="color: var(--dark);">Blogs</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-300 mb-4">
+                        <div class="flex justify-center items-center h-96 overflow-hidden">
+                            <img id="product-image" src="" alt="Product Image" class="product-image max-h-full max-w-full object-contain">
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnail Gallery -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg border border-gray-300">
+                        <div class="grid grid-cols-4 gap-4">
+                            <div class="thumbnail-container">
+                                <img id="thumbnail-1" src="" alt="Thumbnail 1" class="thumbnail h-20 w-full object-cover rounded cursor-pointer">
+                            </div>
+                            <div class="thumbnail-container">
+                                <img id="thumbnail-2" src="" alt="Thumbnail 2" class="thumbnail h-20 w-full object-cover rounded cursor-pointer">
+                            </div>
+                            <div class="thumbnail-container">
+                                <img id="thumbnail-3" src="" alt="Thumbnail 3" class="thumbnail h-20 w-full object-cover rounded cursor-pointer">
+                            </div>
+                            <div class="thumbnail-container">
+                                <img id="thumbnail-4" src="" alt="Thumbnail 4" class="thumbnail h-20 w-full object-cover rounded cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2">
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-300">
+                        <h1 id="product-name" class="text-3xl font-bold mb-2" style="color: var(--dark);"></h1>
+                        <div class="flex items-center mb-4">
+                            <span id="product-category" class="category-badge text-sm font-medium"></span>
+                        </div>
+                        <div class="flex items-center mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-gray-400 mr-1"></i>
+                                <i class="fas fa-star text-gray-400 mr-1"></i>
+                                <i class="fas fa-star text-gray-400 mr-1"></i>
+                                <i class="fas fa-star text-gray-400 mr-1"></i>
+                                <i class="fas fa-star-half-alt text-gray-400 mr-2"></i>
+                                <span class="text-gray-600">(24 reviews)</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <span id="product-price" class="text-3xl font-bold" style="color: var(--primary);"></span>
+                            <span class="text-gray-500 ml-2">(Inclusive of all taxes)</span>
+                        </div>
+
+                        <!-- Quantity Selector -->
+                        <div class="quantity-selector">
+                            <button class="quantity-btn rounded-l-lg" id="decrease-qty">-</button>
+                            <input type="number" id="product-quantity" class="quantity-input" value="1" min="1" max="99">
+                            <button class="quantity-btn rounded-r-lg" id="increase-qty">+</button>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-2" style="color: var(--dark);">Description</h3>
+                            <p id="product-description" class="text-gray-600"></p>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-2" style="color: var(--dark);">Features</h3>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li id="feature-1">Premium quality materials</li>
+                                <li id="feature-2">Eco-friendly and sustainable</li>
+                                <li id="feature-3">Perfect for creative projects</li>
+                                <li id="feature-4">Long-lasting and durable</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-col space-y-4 mb-6">
+                            <button id="add-to-cart" class="add-to-cart px-6 py-3 rounded-lg font-semibold">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <button class="back-button text-gray-800 px-6 py-3 rounded-lg font-semibold">
+                                <i class="fas fa-arrow-left mr-2"></i> Back to Shop
+                            </button>
+                            <button id="buy-now" class="px-6 py-3 rounded-lg font-semibold transition" style="background-color: var(--primary); color: var(--white);">
+                                <i class="fas fa-bolt mr-2"></i> Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16">
+                <h2 class="text-2xl font-bold mb-8" style="color: var(--dark);">You May Also Like</h2>
+                <div id="related-products" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <img src="https://i.postimg.cc/L8CdjTyd/diy-removebg-preview.png" alt="Bomi.diy Logo" class="h-12 mb-4">
+                    <p class="mb-4">Premium stationery and craft supplies for creative minds. We offer the finest quality products to inspire your creativity.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-gray-400 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-gray-400 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-gray-400 transition"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="hover:text-gray-400 transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-gray-400">SHOPPING</h4>
+                    <ul class="space-y-2">
+                        <li><a href="pens-pencils.html" class="hover:text-gray-400 transition">Pens & Pencils</a></li>
+                        <li><a href="notebooks.html" class="hover:text-gray-400 transition">Notebooks & Journals</a></li>
+                        <li><a href="art-supplies.html" class="hover:text-gray-400 transition">Art Supplies</a></li>
+                        <li><a href="office-supplies.html" class="hover:text-gray-400 transition">Office Supplies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-gray-400">CUSTOMER SERVICE</h4>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-gray-400 transition">Contact Us</a></li>
+                        <li><a href="shipping.html" class="hover:text-gray-400 transition">Shipping Policy</a></li>
+                        <li><a href="returns.html" class="hover:text-gray-400 transition">Delivery</a></li>
+                        <li><a href="returns.html" class="hover:text-gray-400 transition">Return and Exchange</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-gray-400">CONTACT INFO</h4>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Stationery Street, Creative District, Mumbai, India</li>
+                        <li><i class="fas fa-phone mr-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@bomidiy.com</li>
+                        <li><i class="fas fa-clock mr-2"></i> Mon-Sat: 10AM - 7PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Bomi.diy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product database from index.html
+        const products = [
+    {
+        id: 1,
+        name: "Premium Fountain Pen",
+        price: 3499,
+        image: "https://i.postimg.cc/C5MBN4RB/download-41.jpg",
+        images: [
+            "https://i.postimg.cc/dVhCpn4G/12-pe-as-de-caneta-esferogr-fica-de-cores-aleat-rias.jpg",
+            "https://i.postimg.cc/rpWrFs6m/download-42.jpg",
+            "https://i.postimg.cc/gjMwB6hM/Jogar-Acrilex-Mercur-BRW-Tilibra-Slim-Yes.jpg",
+            "https://i.postimg.cc/5NNLqfz7/Pilot-G2-Pen-Guide-2025-Sizes-Refills-Comparisons-More.jpg"
+        ],
+        description: "Elegant fountain pen with smooth writing experience. Perfect for professionals and writing enthusiasts.",
+        category: "writing",
+        features: [
+            "Smooth 18K gold nib",
+            "Elegant design with chrome finish",
+            "Comes with converter and ink cartridge",
+            "Perfect weight distribution for comfortable writing"
+        ]
+    },
+    {
+        id: 2,
+        name: "Leather Journal",
+        price: 2599,
+        image: "https://i.postimg.cc/gcfrrdDL/Leather-Journal-Writing-Notebook.jpg",
+        images: [
+            "https://i.postimg.cc/PrPN5JYj/download-34.jpg",
+            "https://i.postimg.cc/m2XMmKNb/download-44.jpg",
+            "https://i.postimg.cc/Pr9JpHQ8/handmade-distressed-leather-A5-notebook-cover-leather-A5-ring-binder.jpg",
+            "https://i.postimg.cc/gcwnYrvP/Notebook.jpg"
+        ],
+        description: "Handcrafted leather journal with premium paper. Ideal for writing, sketching, and preserving memories.",
+        category: "notebooks",
+        features: [
+            "Genuine leather cover",
+            "200 pages of acid-free paper",
+            "Lay-flat binding for easy writing",
+            "Includes ribbon bookmark and elastic closure"
+        ]
+    },
+    {
+        id: 3,
+        name: "Watercolor Set",
+        price: 3199,
+        image: "https://i.postimg.cc/FznRxXt8/Tinta-Dla-Plastyk-w.jpg",
+        images: [
+            "https://i.postimg.cc/GmD2vfXg/download-35.jpg",
+            "https://i.postimg.cc/9Xxr2Z4b/download-36.jpg",
+            "https://i.postimg.cc/Wz4zrby0/download-37.jpg",
+            "https://i.postimg.cc/W3ZLyRJx/Amazon-com-Washable-Watercolor-Paint-Set-36-Vivid-Colors-Includes-Watercolour-Mixing-Palette-Perfe.jpg"
+        ],
+        description: "Professional watercolor set with vibrant pigments. Perfect for artists of all skill levels.",
+        category: "art",
+        features: [
+            "24 highly pigmented colors",
+            "Non-toxic and lightfast pigments",
+            "Includes high-quality brush",
+            "Compact and portable case"
+        ]
+    },
+    {
+        id: 4,
+        name: "Desk Organizer",
+        price: 199,
+        image: "https://i.postimg.cc/G3M1tjxB/Minimalismo-e-funzionalit-portapenne-moderno-in-tre-colori-Organizza-la-tua-scrivania.jpg",
+        images: [
+            "https://i.postimg.cc/cLtKXCLm/download-39.jpg",
+            "https://i.postimg.cc/JnMWD6FX/download-56.jpg",
+            "https://i.postimg.cc/Kzfhn7XH/1pc-Wooden-Random-Pen-Holder.jpg",
+            "https://i.postimg.cc/G3M1tjxB/Minimalismo-e-funzionalit-portapenne-moderno-in-tre-colori-Organizza-la-tua-scrivania.jpg"
+        ],
+        description: "Elegant desk organizer to keep your workspace tidy and efficient. Made from sustainable materials.",
+        category: "office",
+        features: [
+            "Multiple compartments for organization",
+            "Made from sustainable bamboo",
+            "Non-slip base",
+            "Modern minimalist design"
+        ]
+    },
+    {
+        id: 5,
+        name: "Complete School Kit",
+        price: 1499,
+        image: "https://i.postimg.cc/gjYwcKdc/Top-Wholesale-Custom-Essentials-Supplier-Kit-High-Quality-Eco-Friendly-Stationery-Gift-Set-Essential.jpg",
+        images: [
+            "https://i.postimg.cc/wjPs5J5F/Material-Escolar-Barato-Completo-KIT-32-Itens-L-pis-Giz-Cola.jpg",
+            "https://i.postimg.cc/YCjWm8Fh/download-75.jpg",
+            "https://i.postimg.cc/FRbdQBMn/download-74.jpg",
+            "https://i.postimg.cc/76rGdkW2/download-73.jpg"
+        ],
+        description: "Comprehensive school kit with all essential stationery items. Perfect for students of all ages.",
+        category: "school",
+        features: [
+            "Includes pens, pencils, erasers, and more",
+            "Durable and lightweight case",
+            "Age-appropriate contents",
+            "Great value for money"
+        ]
+    },
+    {
+        id: 6,
+        name: "Ballpoint Pen Set",
+        price: 99,
+        image: "https://i.postimg.cc/sfwx97sS/Retractable-Gel-Pens-18-Pack.jpg",
+        images: [
+            "https://i.postimg.cc/L6WsGSq8/Vivid-Ballpoint-Pens-9-Pack-Hobbycraft.jpg",
+            "https://i.postimg.cc/sfwx97sS/Retractable-Gel-Pens-18-Pack.jpg",
+            "https://i.postimg.cc/SxzKhP87/BT21-Uni-Ball-Ballpoint-Pen-Set.jpg",
+            "https://i.postimg.cc/bvcwNR9X/Wholesale-cheap-price-6-colors-plastic-ballpoint-pen-Hot-Sale-Gift.jpg"
+        ],
+        description: "Smooth-writing ballpoint pens in assorted colors. Perfect for everyday writing and note-taking.",
+        category: "writing",
+        features: [
+            "12 assorted ink colors",
+            "Comfortable grip design",
+            "Smudge-free and quick-drying ink",
+            "Retractable mechanism"
+        ]
+    },
+    {
+        id: 7,
+        name: "Sketchbook Set",
+        price: 299,
+        image: "https://i.postimg.cc/3JN5MDpg/download-65.jpg",
+        images: [
+            "https://i.postimg.cc/Pf8YSSVZ/download-61.jpg",
+            "https://i.postimg.cc/SxYBRFgR/download-66.jpg",
+            "https://i.postimg.cc/ncW8ncYN/download-67.jpg",
+            "https://i.postimg.cc/wx08bktq/1pc-Letter-Graphic-Notebook.jpg"
+        ],
+        description: "Set of three sketchbooks with different paper textures for various art mediums.",
+        category: "art",
+        features: [
+            "Three different paper types",
+            "Spiral binding for lay-flat use",
+            "Heavyweight paper prevents bleed-through",
+            "Ideal for practice and finished works"
+        ]
+    },
+    {
+        id: 8,
+        name: "Precision Scissors Set",
+        price: 179,
+       image: "https://i.postimg.cc/DZ4JYz6F/download-62.jpg",
+        images: [
+            "https://i.postimg.cc/Pf8YSSVZ/download-61.jpg",
+            "https://i.postimg.cc/jS8Dxfkt/Angie-Hansen-s-Amazon-Page-Back-to-school-supplies.jpg",
+            "https://i.postimg.cc/QMwV533z/download-60.jpg",
+            "https://i.postimg.cc/vmcccmp9/Mitten-Templates-free-printable.jpg"
+        ],
+        description: "A premium 3-piece scissors set designed for a variety of household and crafting tasks, offering precision and comfort.",
+        category: "home-office",
+        features: [
+            "3-piece set: 8\" fabric shears, 6\" all-purpose scissors, 5\" precision detail scissors",
+            "Ergonomic, comfort-grip handles for reduced hand fatigue",
+            "Stainless steel blades for a sharp, long-lasting cut",
+            "Includes a protective storage case for safety and organization"
+        ]
+    },
+    {
+        id: 9,
+        name: "Calligraphy Set",
+        price: 899,
+        image: "https://i.postimg.cc/x1BfCPYG/Manuscript-Scribe-Calligraphy-Sleeved-Set-Michaels.jpg",
+        images: [
+            "https://i.postimg.cc/L50dWH8k/download-53.jpg",
+            "https://i.postimg.cc/j2j0vWtd/download-54.jpg",
+            "https://i.postimg.cc/gkD4mMV5/Calligraphy-Set.jpg",
+            "https://i.postimg.cc/tCy200xW/Calligraphy-Set1.jpg"
+        ],
+        description: "Beginner-friendly calligraphy set with various nib sizes and ink colors to start your lettering journey.",
+        category: "writing",
+        features: [
+            "Includes 5 different nibs",
+            "6 colored ink bottles",
+            "Instruction booklet for beginners",
+            "All necessary tools included"
+        ]
+    },
+    {
+        id: 10,
+        name: "Minimalist Notebook",
+        price: 1899,
+        image: "https://i.postimg.cc/m2X2xs55/2020-Erin-Condren-Spring-Surprise-Box-Unboxing-Spoiler-Alert.jpg",
+        images: [
+            "https://i.postimg.cc/x8jY7xyQ/Slogan-Graphic-Cover-Random-Spiral-Notebook-1pc-Office-School-Supplies-Multicolor-one-size.jpg",
+            "https://i.postimg.cc/1z69NN5k/Notebook-design-Journal-for-Sale-by-Bruxart.jpg",
+            "https://i.postimg.cc/dV9MMm3t/find-books-from-Help-Writing-net.jpg",
+            "https://i.postimg.cc/CKvW5hb3/download-59.jpg"
+        ],
+        description: "Sleek, minimalist design with high-quality paper that prevents ink bleed-through.",
+        category: "notebooks",
+        features: [
+            "192 pages of premium paper",
+            "Hardcover with elegant design",
+            "Lay-flat binding",
+            "Includes elastic closure and bookmark"
+        ]
+    },
+    {
+        id: 11,
+        name: "Desk Accessories",
+        price: 499,
+        image: "https://i.postimg.cc/Kzfhn7XH/1pc-Wooden-Random-Pen-Holder.jpg",
+        images: [
+            "https://i.postimg.cc/G3M1tjxB/Minimalismo-e-funzionalit-portapenne-moderno-in-tre-colori-Organizza-la-tua-scrivania.jpg",
+            "https://i.postimg.cc/JnMWD6FX/download-56.jpg",
+            "https://i.postimg.cc/zGZ2GL6b/download-58.jpg"
+        ],
+        description: "Coordinated set including tape dispenser, letter tray, and card holder for a tidy workspace.",
+        category: "office",
+        features: [
+            "Matte black finish",
+            "Non-slip bases",
+            "Ergonomic design",
+            "Durable construction"
+        ]
+    },
+    {
+        id: 12,
+        name: "Marker Set",
+        price: 199,
+        image: "https://i.postimg.cc/C12CztPM/80-f-rger-graffitipennor-fr-n-Arthehe-m-rkpennor-med-tv-spetsar-set-f-r-manga-design-och-skola.jpg",
+        images: [
+            "https://i.postimg.cc/Dz2PD14h/Amazon-com-LIMITED-EDITION-COPIC-25th-ANNIVERSARY-SKETCH-PEN-SET-36-PENS-Office-Products.jpg",
+            "https://i.postimg.cc/rmsCyc9Y/download-68.jpg",
+            "https://i.postimg.cc/7Z1NmK6X/download-69.jpg",
+            "https://i.postimg.cc/nL0GtMqD/Favorite-new-Pens-Stabilio-30-Pen-68.jpg"
+        ],
+        description: "Professional marker set with dual tips for various artistic techniques and applications.",
+        category: "art",
+        features: [
+            "48 dual-tip markers",
+            "Blendable ink",
+            "Alcohol-based for smooth application",
+            "Color-coded caps for easy identification"
+        ]
+    },
+    {
+        id: 13,
+        name: "Pen",
+        price: 49,
+        image: "https://i.postimg.cc/RFnr6rSX/download-76.jpg",
+        images: [
+            "https://i.postimg.cc/6QyxKxnM/download-47.jpg",
+            "https://i.postimg.cc/13W1b3ng/stationery.jpg",
+            "https://i.postimg.cc/NMXhy8NT/download-46.jpg"
+        ],
+        description: "Smooth-writing ballpoint pen for everyday use.",
+        category: "writing",
+        features: [
+            "Smooth ink flow",
+            "Comfortable grip",
+            "Durable construction",
+            "Available in multiple colors"
+        ]
+    },
+    {
+        id: 14,
+        name: "Pencil ",
+        price: 29,
+        image: "https://i.postimg.cc/1XWPZGJq/Natraj-Pencil-Packing-Wark-Contact-And-Whats-App-Number-91-8436693979.jpg",
+        images: [
+            "https://i.postimg.cc/SK04qN7D/Women-s-Men-s-Clothing-Shop-Online-Fashion.jpg",
+            "https://i.postimg.cc/Hk8mf75r/STAEDTLER-Noris-School-Pencils-121-HB-Grade-Pack-of-36.jpg"
+        ],
+        description: "Standard #2/HB pencil for writing and sketching.",
+        category: "writing",
+        features: [
+            "Easily erasable",
+            "Smooth writing experience",
+            "Break-resistant lead",
+            "Comfortable to hold"
+        ]
+    },
+    {
+        id: 15,
+        name: "Eraser",
+        price: 29,
+        image: "https://i.postimg.cc/J7KRJ8Mz/2pcs-Random-Color-Eraser.jpg",
+        images: [
+            "https://i.postimg.cc/QxthJzdk/2pcs-Fruit-Pattern-Random-Eraser.jpg",
+            "https://i.postimg.cc/RFL4g5tG/7041-20-latex-free-eraser.jpg"
+        ],
+        description: "Soft eraser for clean correction of pencil marks.",
+        category: "correction",
+        features: [
+            "Clean erasing",
+            "Non-abrasive",
+            "Long-lasting",
+            "Does not damage paper"
+        ]
+    },
+    {
+        id: 16,
+        name: "Notepad",
+        price: 199,
+        image: "https://i.postimg.cc/YC2wXW9K/1pc-Landscape-Pattern-Random-Spiral-Notebook.jpg",
+        images: [
+            "https://i.postimg.cc/65fXL0Bf/1pc-Random-Color-Notebook.jpg",
+            "https://i.postimg.cc/tCjbxfGg/Amazon-com-wavamawa-Pocket-Notebooks-Set-of-12-Small-3x5-Spiral-Notepads-Office-Style-Mini-Noteb.jpg"
+        ],
+        description: "80-page notepad for notes, lists, and brainstorming.",
+        category: "paper",
+        features: [
+            "80 ruled pages",
+            "Sturdy backing board",
+            "Spiral binding",
+            "Perforated pages"
+        ]
+    },
+    {
+        id: 17,
+        name: "Sticky Notes",
+        price: 99,
+        image: "https://i.postimg.cc/Kz3bPhY1/art-POP-Rainbow-Sticky-Note-Cube.jpg",
+        images: [
+            "https://i.postimg.cc/9XTVz2SS/100pcs-Transparent-Posted-It-Sticky-Note-Pads-Notepads-Journal-School-Stationery-Office-Supplies.jpg",
+            "https://i.postimg.cc/zfc5HGqm/line-post-its.jpg"
+        ],
+        description: "Pack of 5 colorful sticky note pads for reminders and notes.",
+        category: "paper",
+        features: [
+            "5 assorted colors",
+            "Repositionable adhesive",
+            "100 sheets per pad",
+            "3x3 inch size"
+        ]
+    },
+    {
+        id: 18,
+        name: "Paper Clips",
+        price: 49,
+        image: "https://i.postimg.cc/sgK3yJ8g/50pcs-Iron-Paper-Clip.jpg",
+        images: [
+            "https://i.postimg.cc/HLxdLyD4/Amazon-com-Paper-Clips-Medium-and-Jumbo-Paper-Clips-Durable-and-Rustproof-Coated-Large-Paper-Cl.jpg"
+        ],
+        description: "Box of 100 metal paper clips for organizing documents.",
+        category: "fasteners",
+        features: [
+            "100 pieces per box",
+            "Standard size",
+            "Durable metal construction",
+            "Non-corrosive coating"
+        ]
+    },
+    {
+        id: 19,
+        name: "Stapler & Staples",
+        price: 299,
+        image: "https://i.postimg.cc/LXJ9xZx6/download-51.jpg",
+        images: [
+            "https://i.postimg.cc/wxsxJLtw/download-50.jpg",
+            "https://i.postimg.cc/8PQpbcMN/Ecoplanet-1-PC-Mini-Stapler-Machine-Small-Fashion-Paper-Stapler-For-Stationery-Office-Accessories-Sch.jpg"
+        ],
+        description: "Desktop stapler with a box of 1000 staples.",
+        category: "fasteners",
+        features: [
+            "Staples up to 20 sheets",
+            "Built-in staple remover",
+            "Includes 1000 staples",
+            "Durable metal construction"
+        ]
+    },
+    {
+        id: 20,
+        name: "Scissors",
+        price: 249,
+        image: "https://i.postimg.cc/DZ4JYz6F/download-62.jpg",
+        images: [
+            "https://i.postimg.cc/Pf8YSSVZ/download-61.jpg",
+            "https://i.postimg.cc/jS8Dxfkt/Angie-Hansen-s-Amazon-Page-Back-to-school-supplies.jpg",
+            "https://i.postimg.cc/QMwV533z/download-60.jpg",
+            "https://i.postimg.cc/vmcccmp9/Mitten-Templates-free-printable.jpg"
+        ],
+        description: "8-inch sharp scissors for paper and light craft materials.",
+        category: "cutting",
+        features: [
+            "8-inch blades",
+            "Comfortable handles",
+            "Stainless steel construction",
+            "Precision cutting"
+        ]
+    },
+    {
+        id: 21,
+        name: "Highlighter",
+        price: 79,
+        image: "https://i.postimg.cc/Sx4KmRxD/download-52.jpg",
+        images: [
+            "https://i.postimg.cc/t4z4Jb1y/Faber-Castell-Textliner-Highlighter-6-Colors.jpg",
+            "https://i.postimg.cc/JnS1v4F3/ZEYAR-Highlighter-Pastel-Colors-Chisel-Tip-Marker-Pen-AP-Certified.jpg",
+        ],
+        description: "Chisel-tip highlighter for emphasizing important text.",
+        category: "writing",
+        features: [
+            "Chisel tip for different line widths",
+            "Quick-drying ink",
+            "Transparent color",
+            "Double-ended design"
+        ]
+    },
+    {
+        id: 22,
+        name: "Glue Stick",
+        price: 59,
+        image: "https://i.postimg.cc/sD7XF7sM/Fevicol-Mr-Easy-Flow-Squeeze-Bottle-Ultimate-Adhesive-Glue-For-Project-Work-Craf.jpg",
+        images: [
+            "https://i.postimg.cc/ryvmYQX6/Fevistik-Glue-Stick-8-Gms.jpg"
+        ],
+        description: "Non-toxic glue stick for paper and light craft projects.",
+        category: "adhesives",
+        features: [
+            "Non-toxic formula",
+            "Washable",
+            "Dries clear",
+            "Twist-up applicator"
+        ]
+    },
+     {
+        id: 23,
+        name: "Premium Fountain Pen",
+        price: 89.99,
+        image: "https://i.postimg.cc/0jxQbJWc/Screenshot-2025-09-08-001810.png",
+        images: [
+            "https://i.postimg.cc/gJ3jzKDx/Screenshot-2025-09-08-001821.png",
+            "https://i.postimg.cc/rFVsTxtp/Screenshot-2025-09-08-001904.png",
+            "https://i.postimg.cc/bYHr43rM/Screenshot-2025-09-08-001853.png",
+            "https://i.postimg.cc/rFVsTxtp/Screenshot-2025-09-08-001904.png"
+        ],
+        description: "Premium fountain pen with gold-plated nib for smooth writing experience.",
+        category: "fountain-pens",
+        features: [
+            "Gold-plated stainless steel nib",
+            "Ebonite feed for optimal ink flow",
+            "Elegant resin body",
+            "Includes converter and ink cartridges"
+        ]
+    },
+    {
+        id: 24,
+        name: "Lamy Safari Fountain Pen",
+        price: 39.99,
+        image: "https://i.postimg.cc/6Qt0n1kV/Ship-today-LAMY-Safari-Fountain-Pen-Dark-Lilac-2016-Limited-Edition.jpg",
+        images: [
+            "https://i.postimg.cc/ryKvDKCV/Watch-the-Lamy-Safari-Special-Edition-2021-Fountain-Pen-Unboxing-Now-in-Stock.jpg",
+            "https://i.postimg.cc/rsBGmhGr/Lamy-Safari-Fountain-Pen-All-White-Glossy-Special-Edition-FREE-Multi-Ring-Medium.jpg"
+        ],
+        description: "Popular fountain pen with ergonomic design and reliable performance.",
+        category: "fountain-pens",
+        features: [
+            "Stainless steel nib",
+            "Ergonomic grip section",
+            "Durable ABS plastic body",
+            "Compatible with Lamy ink cartridges"
+        ]
+    },
+    {
+        id: 25,
+        name: "Pilot Custom Fountain Pen",
+        price: 129.99,
+        image: "https://i.postimg.cc/y80bTgvF/download-2025-09-08-T002421-378.jpg",
+        images: [
+            "https://i.postimg.cc/FRnVtF7G/Sailor-1911-King-of-Pens.jpg",
+            "https://i.postimg.cc/Vky4LN4V/Pilot-Kakuno-Fountain-Pens-Japan-Pilot-Fountain-Pens-Pilot-Nib-Fountain-Stationery-Fountain.jpg",
+            "https://i.postimg.cc/vHx3sn7n/download-78.jpg",
+            "https://i.postimg.cc/jjX3pVV2/download-100.jpg"
+
+        ],
+        description: "Elegant fountain pen with gold nib for premium writing experience.",
+        category: "fountain-pens",
+        features: [
+            "14K gold nib",
+            "Resin body with gold accents",
+            "Piston filling mechanism",
+            "Includes presentation case"
+        ]
+    },
+    {
+        id: 26,
+        name: "Kaweco Sport Fountain Pen",
+        price: 65.99,
+        image: "https://i.postimg.cc/x8h5mjQq/download-79.jpg",
+        images: [
+            " https://i.postimg.cc/tTr2Xtm3/kaweco-sport-fountain-pen.jpg",
+            "https://i.postimg.cc/J0GKtD99/Kaweco-AL-Sport-Fountain-Pen-Iguana-Blue-Medium.jpg",
+            "https://i.postimg.cc/fLW8ng5W/NEW-IN-As-well-as-the-new-Kaweco-Collection-Honey-we-ve-also-added-Breezy-Teal-and-Jungle-Gree.jpg"
+        ],
+        description: "Compact and portable fountain pen with classic design.",
+        category: "fountain-pens",
+        features: [
+            "Iridium tipped stainless steel nib",
+            "Compact pocket-sized design",
+            "Durable plastic body",
+            "Twist cap mechanism"
+        ]
+    },
+    {
+        id: 27,
+        name: "Parker Sonnet Fountain Pen",
+        price: 149.99,
+        image: "https://i.postimg.cc/Gh6g8K3z/download-81.jpg",
+        images: [
+            "https://i.postimg.cc/Gh6g8K3z/download-81.jpg",
+            "https://i.postimg.cc/Z537rNCm/Iconic-Parker-Pens.jpg",
+            "https://i.postimg.cc/R0LgYz7b/1ink-1-Gift-Box-Parker-Sonnet-Fountain-Pen-Frosted-Black-Rod-Gold-Clip-Jewelry-Pen-High-End-Signatur.jpg"
+        ],
+        description: "Luxury fountain pen with gold nib and exquisite craftsmanship.",
+        category: "fountain-pens",
+        features: [
+            "18K gold nib",
+            "Lacquer finish with gold trim",
+            "Parker Quinkflow system",
+            "Includes premium gift box"
+        ]
+    },
+    {
+        id: 28,
+        name: "Beginner Fountain Pen Set",
+        price: 45.99,
+        image: "https://i.postimg.cc/pVG6xxgw/Fountain-Pens-Shop-1-000-Pens-Accessories-The-Goulet-Pen-Company.jpg",
+        images: [
+            "https://i.postimg.cc/xTXF1hQc/JESTINE-Fountain-Pen-Office-Luxury-Metal-0-38mm-Student-Stationery-Retractable-Fountain-Pen.jpg",
+            "https://i.postimg.cc/j253NkJ3/Sailor-x-Mizutama-Fountain-Pen-Set-Blue.jpg",
+            "https://i.postimg.cc/x84xPyvf/Sailor-x-Mizutama-Fountain-Pen-Set-Orange.jpg"
+        ],
+        description: "Complete starter set for fountain pen beginners.",
+        category: "fountain-pens",
+        features: [
+            "Stainless steel nib",
+            "Includes 6 ink cartridges",
+            "Instruction booklet",
+            "Practice writing sheets"
+        ]
+    },
+    
+    // Rollerball and Ballpoint Pens (6 products)
+    {
+        id: 29,
+        name: "Pilot G2 Rollerball Pen",
+        price: 12.99,
+        image: "https://i.postimg.cc/nhQ505S6/Pilot-G2-07-Retractable-Gel-Ink-Rollerball-Pen-Set-of-6-Assorted.jpg",
+        images: [
+            "https://i.postimg.cc/4Nyjhn64/download-82.jpg",
+            "https://i.postimg.cc/fWB6LY0g/download-83.jpg",
+            "https://i.postimg.cc/d3tp6VgB/download-84.jpg",
+            "https://i.postimg.cc/kG1Zpdmd/download-86.jpg"
+        ],
+        description: "Smooth writing rollerball pen with comfortable grip.",
+        category: "rollerballs",
+        features: [
+            "0.7mm tip size",
+            "Gel ink technology",
+            "Comfortable rubber grip",
+            "Retractable mechanism"
+        ]
+    },
+    {
+        id: 30,
+        name: "Kaweco Sport Rollerball",
+        price: 65.99,
+        image: " https://i.postimg.cc/NfPqNRsr/download-89.jpg",
+        images: [
+            " https://i.postimg.cc/yYNCXLHH/Kaweco-Sport-Green.jpg",
+            "https://i.postimg.cc/fbmGTFxx/Kaweco-AL-Sport-Rollerball-Red.jpg",
+            "https://i.postimg.cc/zGbm43v2/Embrace-the-silver-linings-with-the-Kaweco-Skyline-Sport-pens.jpg",
+            "https://i.postimg.cc/y8MqKBS1/A-divine-coincidence-or-not-the-Kaweco-AC-Sport-with-its-state-of-the-art-aluminium-and-carbon-styl.jpg",
+        ],
+        description: "Compact rollerball pen with classic design.",
+        category: "rollerballs",
+        features: [
+            "Refillable rollerball mechanism",
+            "Pocket-sized design",
+            "Durable plastic body",
+            "Twist cap mechanism"
+        ]
+    },
+    {
+        id: 31,
+        name: "Parker Jotter Ballpoint",
+        price: 19.99 ,
+        image: "https://i.postimg.cc/m2czpNYv/Parker-Jotter-Special-Edition-Global-Icons-Ballpoint-Pen.jpg",
+        images: [
+            "https://i.postimg.cc/8cYFPjSX/PARKER-Jotter-Originals-Gel-Pen-90s-Retro-Black-Finish-Medium-Point-0-7-mm-Black-Ink-1-Co.jpg",
+            "https://i.postimg.cc/dtz7bknL/Parker-Jotter-Gold-Trim-Gt-Ball-Point-Pen-Blue-Ink-Fine-Tip-New-Jotter.jpg",
+            "https://i.postimg.cc/NGC2xPH8/Boligrafo-Parker-Jotter-Ct-Acero-Grabado-Sin-Cargo.jpg"
+        ],
+        description: "Classic ballpoint pen with iconic design.",
+        category: "ballpoints",
+        features: [
+            "Stainless steel body",
+            "Click mechanism",
+            "Parker Quinkflow refill",
+            "Lifetime mechanical guarantee"
+        ]
+    },
+    {
+        id: 32,
+        name: "Premium Ballpoint Pen Set",
+        price: 22.99,
+        image: "https://i.postimg.cc/dDPWJntN/Best-Ball-Pens-In-India.jpg",
+        images: [
+            "https://i.postimg.cc/Kckxvz8t/Luxury-Ballpoint-Pens-Maintenance-Tips-and-Tricks.jpg",
+            "https://i.postimg.cc/QxcD1y5t/Top-Best-Ball-Pens-In-India.jpg",
+            "https://i.postimg.cc/3x7TBFCZ/Advantages-of-Writing-with-Ballpoint-Pens.jpg",
+            "https://i.postimg.cc/7PFDCk5d/Executive-Metal-Ballpoint-Pen-Premium-Writing-Tool-Business-Gift-Set-Smooth-Ink-Refill-Luxury-Offic.jpg"
+        ],
+        description: "Set of premium ballpoint pens in multiple colors.",
+        category: "ballpoints",
+        features: [
+            "Set of 5 pens",
+            "Multiple ink colors",
+            "Comfortable grip",
+            "Durable plastic body"
+        ]
+    },
+    {
+        id: 33,
+        name: "Faber-Castell Mechanical Pencil",
+        price: 14.99,
+        image: "https://i.postimg.cc/bYQVTc6K/Faber-Castell-Collections-Fancy-Red.jpg",
+        images: [
+            "https://i.postimg.cc/CKBmnWBr/download-91.jpg",
+            "https://i.postimg.cc/4xFWdJdh/Faber-Castell-TK-Fine-9705-0-5.jpg https://i.postimg.cc/4xFWdJdh/Faber-Castell-TK-Fine-9705-0-5.jpg" 
+
+        ],
+        description: "Professional mechanical pencil for precise writing.",
+        category: "mechanical",
+        features: [
+            "0.5mm lead size",
+            "Built-in eraser",
+            "Non-slip grip",
+            "Lead grade indicator"
+        ]
+    },
+    {
+        id: 34,
+        name: "Professional Drafting Pencil Set",
+        price: 35.99,
+        image: "https://i.postimg.cc/WzVwnqZF/download-92.jpg",
+        images: [
+            "https://i.postimg.cc/QxXqK5sv/1e0d3fe088871adf62a072cfc545040d.jpg",
+            "https://i.postimg.cc/RhTQbC1P/Yellow-Black-Boxy.jpg",
+            "https://i.postimg.cc/W4QndHb7/Professional-Drafting-Pencil-Set.jpg",
+            "https://i.postimg.cc/W3g7gwdc/Nicpro-1-3mm-Mechanical-Carpenter-Pencil-Set-Mp2000-Heavy-Duty-W-Leads-Eraser.jpg"
+        ],
+        description: "Set of professional drafting pencils for technical drawing.",
+        category: "mechanical",
+        features: [
+            "Set of 3 pencils (0.3mm, 0.5mm, 0.7mm)",
+            "Includes lead refills and erasers",
+            "Non-slip metal grip",
+            "Knurled barrel for better control"
+        ]
+    },
+    
+    // Specialty & Art Pencils (6 products)
+    {
+        id: 35,
+        name: "Artistic Wooden Pencil Set",
+        price: 22.99,
+        image: "https://i.postimg.cc/qRWvV2wq/download-93.jpg",
+        images: [
+            "https://i.postimg.cc/LXJ8bxzG/download-94.jpg",
+            "https://i.postimg.cc/0jm28rXf/Paper-for-pencils.jpg",
+            "https://i.postimg.cc/5t7tghFw/L-pices.jpg",
+            "https://i.postimg.cc/HW7L0PWy/Op-deze-potloden-uit-Japan-staat-vermeld-van-welk-hout-ze-vervaardigd-zijn-en-waar-dat-vandaan-komt.jpg"
+        ],
+        description: "Set of high-quality wooden pencils for artists.",
+        category: "wooden",
+        features: [
+            "Set of 12 pencils",
+            "Range of hardness grades (HB to 6B)",
+            "Premium cedar wood casing",
+            "Break-resistant leads"
+        ]
+    },
+    {
+        id: 36,
+        name: "Faber-Castell Graphite Set",
+        price: 38.99,
+        image: "https://i.postimg.cc/1RV9GMh2/download-95.jpg",
+        images: [
+            "https://i.postimg.cc/dtMJ4dJ1/download-96.jpg",
+            "https://i.postimg.cc/rmKqYNdd/download-98.jpg",
+            "https://i.postimg.cc/JzMMWLDC/download-97.jpg",
+            "https://i.postimg.cc/yYFs5dNT/Faber-Castell-Pitt-Graphite-Matt-Set.jpg"
+        ],
+        description: "Professional graphite pencil set for artists.",
+        category: "wooden",
+        features: [
+            "Set of 6 graphite pencils",
+            "Range from 2H to 6B",
+            "SV bonded lead for break resistance",
+            "Includes sharpener and eraser"
+        ]
+    },
+    {
+        id: 37,
+        name: "Calligraphy Pen Set",
+        price: 38.99,
+        image: "https://i.postimg.cc/SxC2gk00/Calligraphy-Pen-Set.png",
+        images: [
+            "https://i.postimg.cc/SxC2gk00/Calligraphy-Pen-Set.png",
+            "https://i.postimg.cc/MGwc4Nxn/Calligraphy-Pen-Set2.png",
+            "https://i.postimg.cc/KY5KyfvJ/Calligraphy-Pen-Set3.png",
+            "https://i.postimg.cc/wTtssD0j/Calligraphy-Pen-Set5.png"
+        ],
+        description: "Complete calligraphy set for beginners and enthusiasts.",
+        category: "specialty",
+        features: [
+            "Set of 3 nib sizes",
+            "2 ink colors (black and blue)",
+            "Instruction booklet",
+            "Practice sheets included"
+        ]
+    },
+    {
+        id: 38,
+        name: "Pilot Parallel Pen Set",
+        price: 75.99,
+        image: "https://i.postimg.cc/R0TjQ6XW/Screenshot-2025-09-07-231758.png",
+        images: [
+            "https://i.postimg.cc/3xqyrNgD/Screenshot-2025-09-07-231125.png",
+            "https://i.postimg.cc/3xqyrNgD/Screenshot-2025-09-07-231125.png",
+            "https://i.postimg.cc/C1TzD2rh/Screenshot-2025-09-07-231309.png",
+            "https://i.postimg.cc/g06xxpDt/Screenshot-2025-09-07-231315.png"
+        ],
+        description: "Professional calligraphy pens with parallel plates.",
+        category: "specialty",
+        features: [
+            "Set of 4 nib sizes (1.5mm, 2.4mm, 3.8mm, 6.0mm)",
+            "Includes 6 ink cartridges",
+            "Transparent feed for ink monitoring",
+            "Works with custom ink mixtures"
+        ]
+    },
+    {
+        id: 39,
+        name: "Charcoal Pencil Set",
+        price: 18.99,
+        image: "https://i.postimg.cc/Y9GTcntW/Screenshot-2025-09-07-232946.png",
+        images: [
+            "https://i.postimg.cc/FKnwB5Xv/Screenshot-2025-09-07-233006.png",
+            "https://i.postimg.cc/Jhh9x7gK/Screenshot-2025-09-07-233016.png",
+            "https://i.postimg.cc/rwjB5RhK/Screenshot-2025-09-07-233048.png"
+        ],
+        description: "Set of charcoal pencils for sketching and shading.",
+        category: "wooden",
+        features: [
+            "Set of 6 charcoal pencils",
+            "Range of hardness levels",
+            "Smooth application",
+            "Blendable for shading effects"
+        ]
+    },
+    {
+        id: 40,
+        name: "Technical Drawing Pen Set",
+        price: 42.99,
+        image: "https://postimg.cc/4Y5yXf6W",
+        images: [
+            "https://i.postimg.cc/vZCWq32j/Screenshot-2025-09-07-233434.png",
+            "https://i.postimg.cc/qMMXztCm/Screenshot-2025-09-07-233441.png",
+            "https://i.postimg.cc/52XBSZgL/Screenshot-2025-09-07-233511.png",
+            "https://i.postimg.cc/BQY5DqTJ/Screenshot-2025-09-07-233522.png"
+        ],
+        description: "Professional technical drawing pens for architects and designers.",
+        category: "specialty",
+        features: [
+            "Set of 4 line widths (0.1mm, 0.3mm, 0.5mm, 0.7mm)",
+            "Pigment ink for waterproof lines",
+            "Precision stainless steel tips",
+            "Refillable ink cartridges"
+        ]
+    }
+];
+
+        // Toast notification function
+        function showToast(message, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        // Get product ID from URL parameters
+        function getProductId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = parseInt(urlParams.get('id'));
+            
+            if (isNaN(id) || id <= 0) {
+                console.error('Invalid product ID parameter');
+                return null;
+            }
+            
+            return id;
+        }
+
+        // Find product by ID
+        function getProductById(id) {
+            return products.find(product => product.id === id);
+        }
+
+        // Display product details on the page
+        function displayProductDetails() {
+            const productId = getProductId();
+            
+            if (!productId) {
+                showToast('Product not found. Redirecting...');
+                setTimeout(() => window.location.href = 'index.html', 2000);
+                return;
+            }
+
+            const product = getProductById(productId);
+            
+            if (!product) {
+                showToast('Product not found. Redirecting...');
+                setTimeout(() => window.location.href = 'index.html', 2000);
+                return;
+            }
+
+            // Set product details
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-price').textContent = `₹${product.price.toFixed(2)}`;
+            document.getElementById('product-image').src = product.image;
+            document.getElementById('product-image').alt = product.name;
+            document.getElementById('product-description').textContent = product.description;
+
+            // Set category
+            let categoryName = "Stationery";
+            switch(product.category) {
+                case "writing":
+                    categoryName = "Writing Instruments";
+                    break;
+                case "notebooks":
+                    categoryName = "Notebooks & Journals";
+                    break;
+                case "art":
+                    categoryName = "Art Supplies";
+                    break;
+                case "office":
+                    categoryName = "Office Supplies";
+                    break;
+                case "school":
+                    categoryName = "School Items";
+                    break;
+            }
+            document.getElementById('product-category').textContent = categoryName;
+
+            // Set features
+            if (product.features && product.features.length > 0) {
+                for (let i = 0; i < 4; i++) {
+                    const featureElement = document.getElementById(`feature-${i+1}`);
+                    if (featureElement && product.features[i]) {
+                        featureElement.textContent = product.features[i];
+                    }
+                }
+            }
+
+            // Set thumbnails
+            if (product.images && product.images.length > 0) {
+                for (let i = 0; i < 4; i++) {
+                    const thumbnailElement = document.getElementById(`thumbnail-${i+1}`);
+                    if (thumbnailElement && product.images[i]) {
+                        thumbnailElement.src = product.images[i];
+                        thumbnailElement.alt = `${product.name} - View ${i+1}`;
+                    }
+                }
+            }
+        }
+
+        // Setup thumbnail click functionality
+        function setupThumbnails() {
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // Set the main product image to the clicked thumbnail
+                    document.getElementById('product-image').src = this.src;
+                    
+                    // Add active class to the clicked thumbnail
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        // Initialize quantity selector
+        function setupQuantitySelector() {
+            const quantityInput = document.getElementById('product-quantity');
+            const decreaseBtn = document.getElementById('decrease-qty');
+            const increaseBtn = document.getElementById('increase-qty');
+
+            // Handle decrease button
+            decreaseBtn.addEventListener('click', () => {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            });
+
+            // Handle increase button
+            increaseBtn.addEventListener('click', () => {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue < 99) {
+                    quantityInput.value = currentValue + 1;
+                }
+            });
+
+            // Validate input
+            quantityInput.addEventListener('change', () => {
+                let value = parseInt(quantityInput.value);
+                if (isNaN(value) || value < 1) {
+                    quantityInput.value = 1;
+                } else if (value > 99) {
+                    quantityInput.value = 99;
+                }
+            });
+        }
+
+        // Get current quantity
+        function getCurrentQuantity() {
+            const quantityInput = document.getElementById('product-quantity');
+            return parseInt(quantityInput.value) || 1;
+        }
+
+        // Add product to cart with quantity
+        function addToCart(product, quantity = 1) {
+            try {
+                // Validate inputs
+                if (!product || typeof product !== 'object') {
+                    throw new Error('Invalid product');
+                }
+                
+                if (typeof quantity !== 'number' || quantity <= 0 || !Number.isInteger(quantity)) {
+                    throw new Error('Quantity must be a positive integer');
+                }
+
+                // Get current cart from localStorage
+                let cart;
+                try {
+                    cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    if (!Array.isArray(cart)) {
+                        throw new Error('Invalid cart data');
+                    }
+                } catch (e) {
+                    // If cart data is corrupted, start fresh
+                    console.warn('Cart data corrupted, resetting cart');
+                    cart = [];
+                }
+
+                // Check if product already in cart
+                const existingItemIndex = cart.findIndex(item => item.id === product.id);
+
+                if (existingItemIndex >= 0) {
+                    // Update quantity if product already in cart
+                    cart[existingItemIndex].quantity += quantity;
+                } else {
+                    // Add new item to cart
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: quantity
+                    });
+                }
+
+                // Save back to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Update cart count
+                updateCartCount();
+                
+                return true; // Indicate success
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                return false; // Indicate failure
+            }
+        }
+
+        // Load related products
+        function loadRelatedProducts() {
+            const productId = getProductId();
+            if (!productId) return;
+
+            const currentProduct = getProductById(productId);
+            if (!currentProduct) return;
+
+            const container = document.getElementById('related-products');
+
+            // Find related products (same category, excluding current product)
+            const relatedProducts = products.filter(
+                product => product.category === currentProduct.category && product.id !== currentProduct.id
+            ).slice(0, 4); // Limit to 4 products
+
+            // If not enough same-category products, fill with other products
+            if (relatedProducts.length < 4) {
+                const additionalProducts = products.filter(
+                    product => product.category !== currentProduct.category && product.id !== currentProduct.id
+                ).slice(0, 4 - relatedProducts.length);
+                
+                relatedProducts.push(...additionalProducts);
+            }
+
+            // Display related products
+            container.innerHTML = relatedProducts.map(product => `
+                <div class="related-product rounded-lg overflow-hidden"
+                    onclick="redirectToProduct(${product.id})">
+                    <div class="h-48 flex items-center justify-center p-4">
+                        <img src="${product.image}" alt="${product.name}" class="max-h-full max-w-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1" style="color: var(--dark);">${product.name}</h3>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold" style="color: var(--primary);">₹${product.price.toFixed(2)}</span>
+                            <button class="px-3 py-1 rounded transition"
+                                    style="background-color: var(--primary); color: var(--white);"
+                                    onclick="event.stopPropagation(); // Prevent redirection when clicking cart
+                                             addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}, 1);
+                                             showToast('1 ${product.name.replace(/'/g, "\\'")} added to cart!');">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Redirect to product details page
+        function redirectToProduct(id) {
+            window.location.href = `product.html?id=${id}`;
+        }
+
+        // Setup Add to Cart button
+        function setupAddToCart() {
+            const addToCartBtn = document.getElementById('add-to-cart');
+
+            addToCartBtn.addEventListener('click', () => {
+                const productId = getProductId();
+                if (!productId) return;
+
+                const product = getProductById(productId);
+                if (!product) return;
+
+                const quantity = getCurrentQuantity();
+
+                // Add product to cart with selected quantity
+                const success = addToCart(product, quantity);
+
+                if (success) {
+                    showToast(`${quantity} ${product.name}${quantity > 1 ? 's' : ''} added to cart!`);
+                } else {
+                    showToast('Failed to add item to cart. Please try again.');
+                }
+            });
+        }
+
+        // Setup Buy Now button
+        function setupBuyNow() {
+            const buyNowBtn = document.getElementById('buy-now');
+
+            buyNowBtn.addEventListener('click', () => {
+                const productId = getProductId();
+                if (!productId) return;
+
+                const product = getProductById(productId);
+                if (!product) return;
+
+                const quantity = getCurrentQuantity();
+
+                // Add product to cart with selected quantity
+                const success = addToCart(product, quantity);
+
+                if (success) {
+                    // Redirect to cart page
+                    window.location.href = 'cart.html';
+                } else {
+                    showToast('Failed to add item to cart. Please try again.');
+                }
+            });
+        }
+
+        // Update cart count in navbar
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                document.getElementById('cart-count').textContent = totalItems;
+                
+                // Add animation to cart icon
+                const cartIcon = document.querySelector('.fa-shopping-cart').parentElement;
+                cartIcon.classList.add('animate-ping');
+                setTimeout(() => {
+                    cartIcon.classList.remove('animate-ping');
+                }, 500);
+            } catch (e) {
+                console.error('Error updating cart count:', e);
+            }
+        }
+
+        // Back button functionality
+        function setupBackButton() {
+            const backButton = document.querySelector('.back-button');
+            backButton.addEventListener('click', () => {
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Mobile menu toggle
+        function setupMobileMenu() {
+            document.getElementById('mobile-menu-button').addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Initialize page when loaded
+        window.onload = function() {
+            displayProductDetails();
+            setupThumbnails();
+            setupQuantitySelector();
+            loadRelatedProducts();
+            setupAddToCart();
+            setupBuyNow();
+            setupBackButton();
+            setupMobileMenu();
+            updateCartCount();
+        };
+    </script>
+</body>
+</html>
