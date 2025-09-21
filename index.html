@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-          /* Reset and Base Styles */
+        /* Reset and Base Styles */
         * {
             margin: 0;
             padding: 0;
@@ -28,6 +28,7 @@
             --border-radius: 12px;
             --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
             --transition: all 0.3s ease;
+            --header-height: 70px;
         }
         
         body {
@@ -67,6 +68,7 @@
         
         section {
             padding: 5rem 0;
+            scroll-margin-top: calc(var(--header-height) + 20px);
         }
         
         .bg-alt {
@@ -77,7 +79,7 @@
             text-align: center;
         }
         
-        /* Header Styles */
+        /* Improved Header Styles */
         header {
             position: fixed;
             top: 0;
@@ -87,6 +89,7 @@
             background-color: var(--light);
             box-shadow: var(--shadow);
             transition: var(--transition);
+            height: var(--header-height);
         }
         
         .header-container {
@@ -94,6 +97,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 1rem 2rem;
+            height: 100%;
         }
         
         .logo {
@@ -103,15 +107,22 @@
             color: var(--primary);
             display: flex;
             align-items: center;
+            z-index: 1001;
         }
         
         .logo img {
-            height: 70px;
+            height: 50px;
+            width: auto;
             margin-right: 10px;
+            transition: var(--transition);
         }
         
         .logo-text {
             color: var(--primary);
+        }
+        
+        nav {
+            transition: var(--transition);
         }
         
         nav ul {
@@ -129,9 +140,27 @@
             padding: 0.5rem 0;
             transition: var(--transition);
             color: var(--dark);
+            position: relative;
         }
         
-        nav ul li a:hover {
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
             color: var(--primary);
         }
         
@@ -146,16 +175,23 @@
             position: relative;
             color: var(--dark);
             transition: var(--transition);
+            padding: 0.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .header-action-btn:hover {
             color: var(--primary);
+            background-color: rgba(190, 224, 88, 0.1);
+            transform: translateY(-2px);
         }
         
         .cart-count {
             position: absolute;
-            top: -8px;
-            right: -8px;
+            top: -5px;
+            right: -5px;
             background-color: var(--accent);
             color: var(--light);
             font-size: 0.7rem;
@@ -172,19 +208,18 @@
             display: none;
             font-size: 1.5rem;
             color: var(--dark);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
         }
         
-        /* Navigation Enhancement */
-        nav ul li a.active {
-            color: var(--primary);
-            border-bottom: 2px solid var(--primary);
-        }
-        
-        /* Hero Section - Updated with white background */
+        /* Hero Section */
         .hero {
             background-color: var(--light);
             padding: 150px 0 100px;
-            margin-top: 70px;
+            margin-top: var(--header-height);
             position: relative;
             overflow: hidden;
             display: flex;
@@ -227,6 +262,7 @@
         .btn-primary {
             background-color: var(--primary);
             color: var(--light);
+            box-shadow: 0 4px 14px rgba(190, 224, 88, 0.4);
         }
         
         .btn-primary:hover {
@@ -251,6 +287,7 @@
         .hero-image {
             position: relative;
             text-align: center;
+            animation: float 6s ease-in-out infinite;
         }
         
         .hero-image img {
@@ -258,6 +295,14 @@
             height: auto;
             border-radius: var(--border-radius);
             box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
         }
         
         /* Category Navigation */
@@ -266,7 +311,7 @@
             padding: 1rem 0;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             position: sticky;
-            top: 70px;
+            top: var(--header-height);
             z-index: 999;
         }
         
@@ -285,17 +330,20 @@
             color: var(--dark);
             font-weight: 500;
             transition: var(--transition);
+            cursor: pointer;
         }
         
-        .category-nav-btn:hover, .category-nav-btn.active {
+        .category-nav-btn:hover, 
+        .category-nav-btn.active {
             background-color: var(--primary);
             color: var(--light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(190, 224, 88, 0.3);
         }
         
         /* Category Sections */
         .category-section {
             padding: 4rem 0;
-            scroll-margin-top: 150px;
         }
         
         .section-title {
@@ -373,6 +421,25 @@
             transform: scale(1.1);
         }
         
+        .quick-view {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            opacity: 0;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+        
+        .product-image:hover .quick-view {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
         .product-info {
             padding: 1.5rem;
         }
@@ -383,6 +450,11 @@
             font-weight: 600;
             color: var(--dark);
             cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .product-title:hover {
+            color: var(--primary);
         }
         
         .product-price {
@@ -417,21 +489,31 @@
             font-weight: 500;
             transition: var(--transition);
             text-align: center;
-            display: block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
         }
         
         .add-to-cart:hover {
             background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .add-to-cart.added {
+            background-color: var(--success);
         }
         
         /* Workshop Section */
-        .workshop-grid {
+        .workshop-grid,
+        .events-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 2rem;
         }
         
-        .workshop-card {
+        .workshop-card,
+        .event-card {
             background-color: var(--light);
             border-radius: var(--border-radius);
             overflow: hidden;
@@ -439,48 +521,69 @@
             transition: var(--transition);
         }
         
-        .workshop-card:hover {
+        .workshop-card:hover,
+        .event-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
         }
         
-        .workshop-image {
+        .workshop-image,
+        .event-image {
             height: 200px;
             overflow: hidden;
+            position: relative;
         }
         
-        .workshop-image img {
+        .workshop-image img,
+        .event-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: var(--transition);
         }
         
-        .workshop-card:hover .workshop-image img {
+        .workshop-card:hover .workshop-image img,
+        .event-card:hover .event-image img {
             transform: scale(1.1);
         }
         
-        .workshop-content {
+        .workshop-content,
+        .event-content {
             padding: 1.5rem;
         }
         
-        .workshop-date {
+        .workshop-date,
+        .event-date {
             color: var(--gray-dark);
             font-size: 0.9rem;
             margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
         
-        .workshop-title {
+        .workshop-title,
+        .event-title {
             font-size: 1.3rem;
             margin-bottom: 1rem;
             color: var(--dark);
+            transition: var(--transition);
+            cursor: pointer;
         }
         
-        .workshop-excerpt {
+        .workshop-title:hover,
+        .event-title:hover {
+            color: var(--primary);
+        }
+        
+        .workshop-excerpt,
+        .event-excerpt {
             margin-bottom: 1.5rem;
             color: var(--gray-dark);
         }
         
-        .workshop-meta {
+        .workshop-meta,
+        .event-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -492,95 +595,16 @@
             color: var(--primary);
         }
         
-        .workshop-slots {
-            color: var(--gray-dark);
-            font-size: 0.9rem;
-        }
-        
-        .workshop-btn {
-            width: 100%;
-            padding: 0.8rem;
-            background-color: var(--primary);
-            color: var(--light);
-            border-radius: var(--border-radius);
-            font-weight: 500;
-            transition: var(--transition);
-            text-align: center;
-            display: block;
-        }
-        
-        .workshop-btn:hover {
-            background-color: var(--accent);
-        }
-        
-        /* Events Section */
-        .events-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .event-card {
-            background-color: var(--light);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-        
-        .event-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .event-image {
-            height: 200px;
-            overflow: hidden;
-        }
-        
-        .event-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-        
-        .event-card:hover .event-image img {
-            transform: scale(1.1);
-        }
-        
-        .event-content {
-            padding: 1.5rem;
-        }
-        
-        .event-date {
-            color: var(--gray-dark);
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .event-title {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: var(--dark);
-        }
-        
-        .event-excerpt {
-            margin-bottom: 1.5rem;
-            color: var(--gray-dark);
-        }
-        
-        .event-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        
+        .workshop-slots,
         .event-location {
             color: var(--gray-dark);
             font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
         }
         
+        .workshop-btn,
         .event-btn {
             width: 100%;
             padding: 0.8rem;
@@ -593,75 +617,172 @@
             display: block;
         }
         
+        .workshop-btn:hover,
         .event-btn:hover {
             background-color: var(--accent);
+            transform: translateY(-2px);
         }
         
-        /* Responsive Styles */
-        @media (max-width: 992px) {
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--light);
+            text-align: center;
+            padding: 4rem 2rem;
         }
         
-        @media (max-width: 768px) {
-            .mobile-toggle {
-                display: block;
-            }
-            
-            nav {
-                position: fixed;
-                top: 70px;
-                left: -100%;
-                width: 80%;
-                height: calc(100vh - 70px);
-                background-color: var(--light);
-                transition: var(--transition);
-                z-index: 999;
-                box-shadow: var(--shadow);
-            }
-            
-            nav.active {
-                left: 0;
-            }
-            
-            nav ul {
-                flex-direction: column;
-                padding: 2rem;
-            }
-            
-            nav ul li {
-                margin: 1rem 0;
-            }
-            
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-            
-            .btn-outline {
-                margin-left: 0;
-                margin-top: 1rem;
-            }
-            
-            .category-nav-container {
-                flex-direction: column;
-                align-items: center;
-            }
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 2rem auto 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
         }
         
-        @media (max-width: 576px) {
-            .section-title h2 {
-                font-size: 2rem;
-            }
-            
-            .hero-content h1 {
-                font-size: 1.8rem;
-            }
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .newsletter-btn {
+            padding: 1rem 1.8rem;
+            background-color: var(--dark);
+            color: var(--light);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .newsletter-btn:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--light);
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .contact-info {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info i {
+            margin-right: 0.8rem;
+            color: var(--accent);
+            margin-top: 0.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
         }
         
         /* Cart Confirmation */
@@ -680,6 +801,7 @@
             opacity: 0;
             transform: translateY(20px);
             transition: opacity 0.3s ease, transform 0.3s ease;
+            max-width: 350px;
         }
         
         .cart-confirmation.show {
@@ -696,8 +818,265 @@
             margin-right: 10px;
             font-size: 1.2rem;
         }
-        .product-link {
-            cursor: pointer;
+        
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .hero-container {
+                gap: 30px;
+            }
+            
+            .products-grid,
+            .workshop-grid,
+            .events-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: var(--header-height);
+                left: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - var(--header-height));
+                background-color: var(--light);
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: var(--shadow);
+                overflow-y: auto;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            nav ul li a {
+                font-size: 1.1rem;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .category-nav-container {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                scrollbar-width: thin;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            
+            .category-nav-container::-webkit-scrollbar {
+                display: none;
+            }
+            
+            .category-nav-btn {
+                flex-shrink: 0;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                border-radius: var(--border-radius);
+            }
+            
+            .newsletter-input {
+                border-radius: var(--border-radius) var(--border-radius) 0 0;
+            }
+            
+            .newsletter-btn {
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-container {
+                padding: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo img {
+                height: 40px;
+            }
+            
+            .header-action-btn {
+                margin-left: 0.7rem;
+                font-size: 1.1rem;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .products-grid,
+            .workshop-grid,
+            .events-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .product-image,
+            .workshop-image,
+            .event-image {
+                height: 180px;
+            }
+            
+            .cart-confirmation {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+            
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary: #000000;
+                --accent: #333333;
+            }
+            
+            .product-card,
+            .workshop-card,
+            .event-card {
+                border: 1px solid var(--dark);
+            }
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .hero-image {
+                animation: none;
+            }
         }
     </style>
 </head>
@@ -710,11 +1089,11 @@
                 <span class="logo-text">Bomi.diy</span>
             </a>
             
-            <div class="mobile-toggle">
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
                 <i class="fas fa-bars"></i>
-            </div>
+            </button>
 
-            <nav>
+            <nav id="main-nav">
                 <ul>
                     <li><a href="index.html" class="active">Home</a></li>
                     <li><a href="#categories">Categories</a></li>
@@ -724,21 +1103,24 @@
             </nav>
             
             <div class="header-actions">
-                <a href="search.html" class="header-action-btn" id="search-btn">
+                <a href="search.html" class="header-action-btn" id="search-btn" aria-label="Search">
                     <i class="fas fa-search"></i>
                 </a>
                 
-                <a href="profile.html" class="header-action-btn" id="profile-btn">
+                <a href="profile.html" class="header-action-btn" id="profile-btn" aria-label="Profile">
                     <i class="fas fa-user"></i>
                 </a>
                 
-                <a href="cart.html" class="header-action-btn" id="cart-btn">
+                <a href="cart.html" class="header-action-btn" id="cart-btn" aria-label="Shopping cart">
                     <i class="fas fa-shopping-cart"></i>
                     <span class="cart-count">3</span>
                 </a>
             </div>
         </div>
     </header>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
 
     <!-- Hero Section with white background -->
     <section class="hero">
@@ -780,6 +1162,7 @@
                     <div class="product-badge">Sale</div>
                     <div class="product-image product-link" data-product-id="1">
                         <img src="https://i.postimg.cc/t4ghNpKR/download-72.jpg" alt="Premium Fountain Pen">
+                        <div class="quick-view">Quick View</div>
                     </div>
                     <div class="product-info">
                         <h3 class="product-title product-link" data-product-id="1">Premium Fountain Pen</h3>
@@ -794,13 +1177,16 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star-half-alt"></i>
                         </div>
-                        <button class="add-to-cart" data-product-id="1">Add to Cart</button>
+                        <button class="add-to-cart" data-product-id="1">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
                 
                 <div class="product-card">
                     <div class="product-image product-link" data-product-id="2">
                         <img src="https://i.postimg.cc/gcfrrdDL/Leather-Journal-Writing-Notebook.jpg" alt="Leather Journal">
+                        <div class="quick-view">Quick View</div>
                     </div>
                     <div class="product-info">
                         <h3 class="product-title product-link" data-product-id="2">Leather Journal</h3>
@@ -815,7 +1201,9 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                         </div>
-                        <button class="add-to-cart" data-product-id="2">Add to Cart</button>
+                        <button class="add-to-cart" data-product-id="2">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
                 
@@ -823,6 +1211,7 @@
                     <div class="product-badge">New</div>
                     <div class="product-image product-link" data-product-id="3">
                         <img src="https://i.postimg.cc/FznRxXt8/Tinta-Dla-Plastyk-w.jpg" alt="Watercolor Set">
+                        <div class="quick-view">Quick View</div>
                     </div>
                     <div class="product-info">
                         <h3 class="product-title product-link" data-product-id="3">Watercolor Set</h3>
@@ -837,19 +1226,22 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                         </div>
-                        <button class="add-to-cart" data-product-id="3">Add to Cart</button>
+                        <button class="add-to-cart" data-product-id="3">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
                 
                 <div class="product-card">
                     <div class="product-image product-link" data-product-id="4">
                         <img src="https://i.postimg.cc/G3M1tjxB/Minimalismo-e-funzionalit-portapenne-moderno-in-tre-colori-Organizza-la-tua-scrivania.jpg" alt="Desk Organizer">
+                        <div class="quick-view">Quick View</div>
                     </div>
                     <div class="product-info">
                         <h3 class="product-title product-link" data-product-id="4">Desk Organizer</h3>
                         <div class="product-price">
-                            <span class="current-price">₹499</span>
-                            <span class="old-price">₹899</span>
+                            <span class="current-price">₹199</span>
+                            <span class="old-price">₹499</span>
                         </div>
                         <div class="product-rating">
                             <i class="fas fa-star"></i>
@@ -858,7 +1250,9 @@
                             <i class="fas fa-star"></i>
                             <i class="far fa-star"></i>
                         </div>
-                        <button class="add-to-cart" data-product-id="4">Add to Cart</button>
+                        <button class="add-to-cart" data-product-id="4">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
             </div>
@@ -882,6 +1276,7 @@
                     <div class="product-badge">Popular</div>
                     <div class="product-image product-link" data-product-id="5">
                         <img src="https://i.postimg.cc/gjYwcKdc/Top-Wholesale-Custom-Essentials-Supplier-Kit-High-Quality-Eco-Friendly-Stationery-Gift-Set-Essential.jpg" alt="Complete School Kit">
+                        <div class="quick-view">Quick View</div>
                     </div>
                     <div class="product-info">
                         <h3 class="product-title product-link" data-product-id="5">Complete School Kit</h3>
@@ -896,19 +1291,22 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star-half-alt"></i>
                         </div>
-                        <button class="add-to-cart" data-product-id="5">Add to Cart</button>
+                        <button class="add-to-cart" data-product-id="5">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
                 
                 <div class="product-card">
                     <div class="product-image product-link" data-product-id="6">
                         <img src="https://i.postimg.cc/C12CztPM/80-f-rger-graffitipennor-fr-n-Arthehe-m-rkpennor-med-tv-spetsar-set-f-r-manga-design-och-skola.jpg" alt="Scrapbooking Kit">
+                        <div class="quick-view">Quick View</div>
                     </div>
                     <div class="product-info">
                         <h3 class="product-title product-link" data-product-id="6">Ballpen Kit</h3>
                         <div class="product-price">
-                            <span class="current-price">₹799</span>
-                            <span class="old-price">₹999</span>
+                            <span class="current-price">₹99</span>
+                            <span class="old-price">₹150</span>
                         </div>
                         <div class="product-rating">
                             <i class="fas fa-star"></i>
@@ -917,20 +1315,23 @@
                             <i class="fas fa-star"></i>
                             <i class="far fa-star"></i>
                         </div>
-                        <button class="add-to-cart" data-product-id="6">Add to Cart</button>
+                        <button class="add-to-cart" data-product-id="6">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
                 
                 <div class="product-card">
                     <div class="product-badge">New</div>
-                    <div class="product-image product-link" data-product-id="3">
+                    <div class="product-image product-link" data-product-id="7">
                         <img src="https://i.postimg.cc/3JN5MDpg/download-65.jpg" alt="Watercolor Painting Kit">
+                        <div class="quick-view">Quick View</div>
                     </div>
                     <div class="product-info">
                         <h3 class="product-title product-link" data-product-id="7">Watercolor Painting Kit</h3>
                         <div class="product-price">
-                            <span class="current-price">₹1299</span>
-                            <span class="old-price">₹1599</span>
+                            <span class="current-price">299</span>
+                            <span class="old-price">₹599</span>
                         </div>
                         <div class="product-rating">
                             <i class="fas fa-star"></i>
@@ -939,19 +1340,22 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                         </div>
-                        <button class="add-to-cart" data-product-id="7">Add to Cart</button>
+                        <button class="add-to-cart" data-product-id="7">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
                 
                 <div class="product-card">
                     <div class="product-image product-link" data-product-id="8">
                         <img src="https://i.postimg.cc/DZ4JYz6F/download-62.jpg" alt="Journaling Kit">
+                        <div class="quick-view">Quick View</div>
                     </div>
                     <div class="product-info">
                         <h3 class="product-title product-link" data-product-id="8">Precision Scissors Set</h3>
                         <div class="product-price">
-                            <span class="current-price">₹599</span>
-                            <span class="old-price">₹799</span>
+                            <span class="current-price">₹179</span>
+                            <span class="old-price">₹399</span>
                         </div>
                         <div class="product-rating">
                             <i class="fas fa-star"></i>
@@ -960,7 +1364,9 @@
                             <i class="fas fa-star"></i>
                             <i class="far fa-star"></i>
                         </div>
-                        <button class="add-to-cart" data-product-id="8">Add to Cart</button>
+                        <button class="add-to-cart" data-product-id="8">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
                     </div>
                 </div>
             </div>
@@ -985,12 +1391,12 @@
                         <img src="https://i.postimg.cc/L8NpgKfM/Chat-GPT-Image-Sep-6-2025-07-36-42-PM.png" alt="Calligraphy Workshop">
                     </div>
                     <div class="workshop-content">
-                        <div class="workshop-date">July 15, 2023 | 2:00 PM - 5:00 PM</div>
+                        <div class="workshop-date"><i class="far fa-calendar-alt"></i> July 15, 2023 | 2:00 PM - 5:00 PM</div>
                         <h3 class="workshop-title">Modern Calligraphy for Beginners</h3>
                         <p class="workshop-excerpt">Learn the art of beautiful writing in this hands-on workshop. All materials included.</p>
                         <div class="workshop-meta">
                             <span class="workshop-price">₹1499</span>
-                            <span class="workshop-slots">12 spots left</span>
+                            <span class="workshop-slots"><i class="fas fa-users"></i> 12 spots left</span>
                         </div>
                         <a href="#" class="workshop-btn">Register Now</a>
                     </div>
@@ -1001,12 +1407,12 @@
                         <img src="https://i.postimg.cc/YqBkJxkT/Chat-GPT-Image-Sep-6-2025-07-48-50-PM.png" alt="Watercolor Workshop">
                     </div>
                     <div class="workshop-content">
-                        <div class="workshop-date">July 22, 2023 | 10:00 AM - 1:00 PM</div>
+                        <div class="workshop-date"><i class="far fa-calendar-alt"></i> July 22, 2023 | 10:00 AM - 1:00 PM</div>
                         <h3 class="workshop-title">Watercolor Techniques Masterclass</h3>
                         <p class="workshop-excerpt">Discover the secrets to creating stunning watercolor paintings with professional techniques.</p>
                         <div class="workshop-meta">
                             <span class="workshop-price">₹1799</span>
-                            <span class="workshop-slots">8 spots left</span>
+                            <span class="workshop-slots"><i class="fas fa-users"></i> 8 spots left</span>
                         </div>
                         <a href="#" class="workshop-btn">Register Now</a>
                     </div>
@@ -1017,12 +1423,12 @@
                         <img src="https://i.postimg.cc/v8VbqKRW/Chat-GPT-Image-Sep-6-2025-07-54-18-PM.png" alt="Bullet Journal Workshop">
                     </div>
                     <div class="workshop-content">
-                        <div class="workshop-date">July 29, 2023 | 3:00 PM - 6:00 PM</div>
+                        <div class="workshop-date"><i class="far fa-calendar-alt"></i> July 29, 2023 | 3:00 PM - 6:00 PM</div>
                         <h3 class="workshop-title">Bullet Journal Setup & Layouts</h3>
                         <p class="workshop-excerpt">Create an organized and beautiful bullet journal system that works for your lifestyle.</p>
                         <div class="workshop-meta">
                             <span class="workshop-price">₹1299</span>
-                            <span class="workshop-slots">15 spots left</span>
+                            <span class="workshop-slots"><i class="fas fa-users"></i> 15 spots left</span>
                         </div>
                         <a href="#" class="workshop-btn">Register Now</a>
                     </div>
@@ -1049,13 +1455,13 @@
                         <img src="https://i.postimg.cc/LsTxv2Dx/b2.png" alt="Stationery Swap Meet">
                     </div>
                     <div class="event-content">
-                        <div class="event-date">August 5, 2023 | 11:00 AM - 4:00 PM</div>
+                        <div class="event-date"><i class="far fa-calendar-alt"></i> August 5, 2023 | 11:00 AM - 4:00 PM</div>
                         <h3 class="event-title">Stationery Swap Meet</h3>
                         <p class="event-excerpt">Trade your unused stationery with other enthusiasts. Bring items to swap or just come to browse!</p>
                         <div class="event-meta">
-                            <span class="event-location">Bomi.diy Store, Mumbai</span>
+                            <span class="event-location"><i class="fas fa-map-marker-alt"></i> Bomi.diy Store, Mumbai</span>
                         </div>
-                        <a href="#" class="event-btn">Learn More</a>
+                        <a href="event.html" class="event-btn">Learn More</a>
                     </div>
                 </div>
                 
@@ -1064,13 +1470,15 @@
                         <img src="https://i.postimg.cc/ZRsVtH13/b4.png" alt="Artists Market">
                     </div>
                     <div class="event-content">
-                        <div class="event-date">August 12-13, 2023 | 10:00 AM - 6:00 PM</div>
+                        <div class="event-date"><i class="far fa-calendar-alt"></i> August 12-13, 2023 | 10:00 AM - 6:00 PM</div>
                         <h3 class="event-title">Local Artists Market</h3>
-                        <p class="event-excerpt">Support local artists and find unique handcrafted stationery and art pieces.</p>
+                        <p class="event-excerpt">Support local artists and find unique handcrafted stationery art. Together, we create pages worth remembering.
+
+                        </p>
                         <div class="event-meta">
-                            <span class="event-location">Bomi.diy Community Space</span>
+                            <span class="event-location"><i class="fas fa-map-marker-alt"></i> Bomi.diy Community Space</span>
                         </div>
-                        <a href="#" class="event-btn">Learn More</a>
+                        <a href="event.html" class="event-btn">Learn More</a>
                     </div>
                 </div>
                 
@@ -1079,13 +1487,13 @@
                         <img src="https://i.postimg.cc/brKgdJYw/b3.png" alt="Letter Writing Social">
                     </div>
                     <div class="event-content">
-                        <div class="event-date">August 19, 2023 | 2:00 PM - 5:00 PM</div>
+                        <div class="event-date"><i class="far fa-calendar-alt"></i> August 19, 2023 | 2:00 PM - 5:00 PM</div>
                         <h3 class="event-title">Letter Writing Social</h3>
                         <p class="event-excerpt">Enjoy an afternoon of analog connection. We provide stationery, you bring your stories.</p>
                         <div class="event-meta">
-                            <span class="event-location">Bomi.diy Café Area</span>
+                            <span class="event-location"><i class="fas fa-map-marker-alt"></i> Bomi.diy Store</span>
                         </div>
-                        <a href="#" class="event-btn">Learn More</a>
+                        <a href="event.html" class="event-btn">Learn More</a>
                     </div>
                 </div>
             </div>
@@ -1097,76 +1505,322 @@
     </section>
 
     <!-- Newsletter Section -->
-    <section class="newsletter" style="background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: var(--light); text-align: center; padding: 4rem 2rem;">
+    <section class="newsletter">
         <div class="container">
             <h2>Subscribe to Our Newsletter</h2>
             <p>Stay updated with our latest products, workshops, and exclusive offers.</p>
             <form class="newsletter-form">
-                <input type="email" class="newsletter-input" placeholder="Enter your email address">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
                 <button type="submit" class="newsletter-btn">Subscribe</button>
             </form>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer style="background-color: var(--dark); color: var(--light); padding: 4rem 0 2rem;">
+    <footer>
         <div class="container">
-            <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+            <div class="footer-grid">
                 <div class="footer-column">
-                    <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 0.5rem; color: var(--light);">Bomi.diy</h3>
+                    <h3>Bomi.diy</h3>
                     <p>Premium stationery and craft supplies for creative minds. We offer the finest quality products to inspire your creativity.</p>
-                    <div class="social-links" style="display: flex; margin-top: 1.5rem;">
-                        <a href="https://www.facebook.com/profile.php?id=61565433317977" class="social-link" style="width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); display: flex; justify-content: center; align-items: center; margin-right: 1rem; transition: var(--transition);"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://instagram.com/bomi.diy" class="social-link" style="width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); display: flex; justify-content: center; align-items: center; margin-right: 1rem; transition: var(--transition);"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link" style="width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); display: flex; justify-content: center; align-items: center; margin-right: 1rem; transition: var(--transition);"><i class="fab fa-pinterest-p"></i></a>
-                        <a href="#" class="social-link" style="width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); display: flex; justify-content: center; align-items: center; margin-right: 1rem; transition: var(--transition);"><i class="fab fa-twitter"></i></a>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61565433317977" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/bomi.diy" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
                 
                 <div class="footer-column">
-                    <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 0.5rem; color: var(--light);">Shop</h3>
-                    <ul class="footer-links" style="list-style: none;">
-                        <li style="margin-bottom: 0.8rem;"><a href="#stationery" style="color: var(--gray); transition: var(--transition);">Stationery</a></li>
-                        <li style="margin-bottom: 0.8rem;"><a href="#diy-kits" style="color: var(--gray); transition: var(--transition);">DIY Kits</a></li>
-                        <li style="margin-bottom: 0.8rem;"><a href="#workshops" style="color: var(--gray); transition: var(--transition);">Workshops</a></li>
-                        <li style="margin-bottom: 0.8rem;"><a href="#events" style="color: var(--gray); transition: var(--transition);">Events</a></li>
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="#stationery">Stationery</a></li>
+                        <li><a href="#diy-kits">DIY Kits</a></li>
+                        <li><a href="#workshops">Workshops</a></li>
+                        <li><a href="#events">Events</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-column">
-                    <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 0.5rem; color: var(--light);">Information</h3>
-                    <ul class="footer-links" style="list-style: none;">
-                        <li style="margin-bottom: 0.8rem;"><a href="about.html" style="color: var(--gray); transition: var(--transition);">About Us</a></li>
-                        <li style="margin-bottom: 0.8rem;"><a href="contact.html" style="color: var(--gray); transition: var(--transition);">Contact Us</a></li>
-                        <li style="margin-bottom: 0.8rem;"><a href="blog.html" style="color: var(--gray); transition: var(--transition);">Blog</a></li>
-                        <li style="margin-bottom: 0.8rem;"><a href="faq.html" style="color: var(--gray); transition: var(--transition);">FAQ</a></li>
+                    <h3>Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-column">
-                    <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 0.5rem; color: var(--light);">Contact Info</h3>
-                    <div class="contact-info" style="margin-bottom: 0.8rem; display: flex; align-items: center;">
-                        <i class="fas fa-map-marker-alt" style="margin-right: 0.8rem; color: var(--accent);"></i>
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
                         <span>Vishwakarma Sadan, 03, Sainath Nagar, Powai, Mumbai, Maharashtra 400076</span>
                     </div>
-                    <div class="contact-info" style="margin-bottom: 0.8rem; display: flex; align-items: center;">
-                        <i class="fas fa-phone" style="margin-right: 0.8rem; color: var(--accent);"></i>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
                         <span>+91 91376 87344</span>
                     </div>
-                    <div class="contact-info" style="margin-bottom: 0.8rem; display: flex; align-items: center;">
-                        <i class="fas fa-envelope" style="margin-right: 0.8rem; color: var(--accent);"></i>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
                         <span>bomi.diy@gmail.com</span>
                     </div>
                 </div>
             </div>
             
-            <div class="footer-bottom" style="text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                <p>&copy; 2023 Bomi.diy. All Rights Reserved. | Designed with Bomi.D.I.Y 💚 <i class="fas fa-heart" style="color: var(--accent);"></i></p>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bomi.diy. All Rights Reserved. | Designed with Bomi.D.I.Y 💚 <i class="fas fa-heart"></i></p>
             </div>
         </div>
     </footer>
 
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
     <script>
+        // Enhanced JavaScript for improved interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize cart
+            initCart();
+            
+            // Mobile menu functionality
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const nav = document.querySelector('nav');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            
+            function toggleMobileMenu() {
+                nav.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+                
+                // Update toggle icon
+                const icon = mobileToggle.querySelector('i');
+                if (nav.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+            
+            if (mobileToggle && nav) {
+                mobileToggle.addEventListener('click', toggleMobileMenu);
+                overlay.addEventListener('click', toggleMobileMenu);
+            }
+            
+            // Close mobile menu when clicking on links
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (nav.classList.contains('active')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+            
+            // Category navigation
+            const categoryNavBtns = document.querySelectorAll('.category-nav-btn');
+            const categorySections = document.querySelectorAll('.category-section');
+            
+            categoryNavBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Remove active class from all buttons
+                    categoryNavBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    const targetId = btn.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 120,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Intersection Observer for category navigation highlighting
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        categoryNavBtns.forEach(btn => {
+                            btn.classList.remove('active');
+                            if (btn.getAttribute('href') === `#${id}`) {
+                                btn.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe category sections
+            categorySections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Get product details
+                    const productCard = button.closest('.product-card');
+                    const productId = button.getAttribute('data-product-id');
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const productPriceText = productCard.querySelector('.current-price').textContent;
+                    const productPrice = parseFloat(productPriceText.replace('₹', '').replace(',', ''));
+                    const productImage = productCard.querySelector('.product-image img').src;
+                    
+                    // Add to cart
+                    addToCart(productId, productName, productPrice, productImage);
+                    
+                    // Button animation
+                    button.classList.add('added');
+                    button.innerHTML = '<div class="loading-spinner"></div> Added to Cart';
+                    
+                    setTimeout(() => {
+                        button.classList.remove('added');
+                        button.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+                    }, 1500);
+                });
+            });
+            
+            // Product click redirection
+            const productImages = document.querySelectorAll('.product-image.product-link');
+            const productTitles = document.querySelectorAll('.product-title.product-link');
+            
+            // Add click event to product images
+            productImages.forEach(image => {
+                image.addEventListener('click', (e) => {
+                    // Don't redirect if quick view was clicked
+                    if (e.target.classList.contains('quick-view')) return;
+                    
+                    const productId = image.getAttribute('data-product-id');
+                    redirectToProductPage(productId);
+                });
+            });
+            
+            // Add click event to product titles
+            productTitles.forEach(title => {
+                title.addEventListener('click', (e) => {
+                    const productId = title.getAttribute('data-product-id');
+                    redirectToProductPage(productId);
+                });
+            });
+            
+            // Quick view functionality
+            const quickViewButtons = document.querySelectorAll('.quick-view');
+            quickViewButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const productCard = button.closest('.product-card');
+                    const productId = productCard.querySelector('.add-to-cart').getAttribute('data-product-id');
+                    // For now, redirect to product page. Could implement modal in future.
+                    redirectToProductPage(productId);
+                });
+            });
+            
+            // Back to top button
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const emailInput = newsletterForm.querySelector('input');
+                    const submitButton = newsletterForm.querySelector('button');
+                    const email = emailInput.value;
+                    
+                    if (email && isValidEmail(email)) {
+                        // Show loading state
+                        const originalText = submitButton.textContent;
+                        submitButton.innerHTML = '<div class="loading-spinner"></div> Subscribing';
+                        submitButton.disabled = true;
+                        
+                        // Simulate API call
+                        setTimeout(() => {
+                            alert(`Thank you for subscribing with: ${email}`);
+                            newsletterForm.reset();
+                            submitButton.innerHTML = originalText;
+                            submitButton.disabled = false;
+                        }, 1500);
+                    } else {
+                        alert('Please enter a valid email address.');
+                    }
+                });
+            }
+            
+            // Lazy loading for images
+            if ('IntersectionObserver' in window) {
+                const lazyImages = document.querySelectorAll('img');
+                
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.src = img.src;
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+            
+            // Touch device optimizations
+            function isTouchDevice() {
+                return 'ontouchstart' in window || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
+            }
+            
+            if (isTouchDevice()) {
+                document.body.classList.add('touch-device');
+                
+                // Increase tappable area for mobile
+                const tappableElements = document.querySelectorAll('button, a, .product-card, .category-nav-btn');
+                tappableElements.forEach(el => {
+                    el.style.minHeight = '44px';
+                    el.style.minWidth = '44px';
+                });
+            }
+        });
+
         // Cart functionality
         let cart = [];
         let cartCount = 0;
@@ -1256,112 +1910,6 @@
             // Redirect to the product page
             window.location.href = `product.html?id=${productId}`;
         }
-
-        // Initialize when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize cart
-            initCart();
-            
-            // Mobile menu toggle
-            const mobileToggle = document.querySelector('.mobile-toggle');
-            const nav = document.querySelector('nav');
-            
-            if (mobileToggle && nav) {
-                mobileToggle.addEventListener('click', () => {
-                    nav.classList.toggle('active');
-                });
-            }
-            
-            // Category navigation
-            const categoryNavBtns = document.querySelectorAll('.category-nav-btn');
-            
-            categoryNavBtns.forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    
-                    // Remove active class from all buttons
-                    categoryNavBtns.forEach(b => b.classList.remove('active'));
-                    
-                    // Add active class to clicked button
-                    btn.classList.add('active');
-                    
-                    const targetId = btn.getAttribute('href');
-                    const targetSection = document.querySelector(targetId);
-                    
-                    if (targetSection) {
-                        window.scrollTo({
-                            top: targetSection.offsetTop - 120,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-            
-            // Add to cart functionality
-            const addToCartButtons = document.querySelectorAll('.add-to-cart');
-            
-            addToCartButtons.forEach(button => {
-                button.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation(); // Prevent event from bubbling to parent elements
-                    
-                    // Get product details
-                    const productCard = button.closest('.product-card');
-                    const productId = button.getAttribute('data-product-id');
-                    const productName = productCard.querySelector('.product-title').textContent;
-                    const productPriceText = productCard.querySelector('.current-price').textContent;
-                    const productPrice = parseFloat(productPriceText.replace('₹', '').replace(',', ''));
-                    const productImage = productCard.querySelector('.product-image img').src;
-                    
-                    // Add to cart
-                    addToCart(productId, productName, productPrice, productImage);
-                    
-                    // Animation effect
-                    button.classList.add('animate-pulse');
-                    setTimeout(() => {
-                        button.classList.remove('animate-pulse');
-                    }, 1000);
-                });
-            });
-            
-            // Product click redirection
-            const productImages = document.querySelectorAll('.product-image.product-link');
-            const productTitles = document.querySelectorAll('.product-title.product-link');
-            
-            // Add click event to product images
-            productImages.forEach(image => {
-                image.addEventListener('click', (e) => {
-                    const productId = image.getAttribute('data-product-id');
-                    redirectToProductPage(productId);
-                });
-            });
-            
-            // Add click event to product titles
-            productTitles.forEach(title => {
-                title.addEventListener('click', (e) => {
-                    const productId = title.getAttribute('data-product-id');
-                    redirectToProductPage(productId);
-                });
-            });
-            
-            // Newsletter form submission
-            const newsletterForm = document.querySelector('.newsletter-form');
-            
-            if (newsletterForm) {
-                newsletterForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const emailInput = newsletterForm.querySelector('input');
-                    const email = emailInput.value;
-                    
-                    if (email && isValidEmail(email)) {
-                        alert(`Thank you for subscribing with: ${email}`);
-                        newsletterForm.reset();
-                    } else {
-                        alert('Please enter a valid email address.');
-                    }
-                });
-            }
-        });
 
         // Email validation helper
         function isValidEmail(email) {
